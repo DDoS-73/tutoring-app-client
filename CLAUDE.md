@@ -76,3 +76,7 @@ The app uses `@tanstack/angular-query-experimental` (provided in [main.ts](src/m
 - Do not leave comments in the code.
 - Use SOLID principles when planning and implementing your work.
 - Tru to keep styles and templates short as possible, don't create long files.
+- Handled HTTP errors: pass `ErrorContext.silence(HttpStatusCode.X)` ([error-context.ts](src/app/core/api/error-context.ts)) as the request `context` so `ErrorInterceptor` does not also show its global toast.
+- Modals that save must block Esc/mask closing while pending: `ModalUtils.blockCloseWhile(modalRef, isPending)` ([modal.utils.ts](src/app/shared/utils/modal.utils.ts)).
+- Confirm dialogs go through `AppModalService.confirmDanger`; ng-zorro renders string titles as HTML, so it escapes strings. Never pass user text to `nzTitle`/`nzContent` directly.
+- Reuse the shared SCSS mixins in [\_mixins.scss](src/styles/_mixins.scss) (`link-button`, `icon-button`, `empty-text`, `detail-card`, `checkbox`) instead of copying their styles.

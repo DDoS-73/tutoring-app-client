@@ -371,35 +371,28 @@ async function fetchAllUsers(ids: string[]) {
 ### Race Condition Prevention
 
 ```typescript
-// ❌ Race condition: Old request may overwrite newer request
-function useSearch() {
-  const [query, setQuery] = useState('');
-  const [results, setResults] = useState([]);
+// ❌ Race condition: an older response can land after a newer one
+this.query.valueChanges
+  .pipe(mergeMap((q) => this.http.get<Result[]>(ApiEndpoints.search(q))))
+  .subscribe((r) => this.results.set(r));
 
-  useEffect(() => {
-    fetch(`/api/search?q=${query}`)
-      .then(r => r.json())
-      .then(setResults);  // Stale response may resolve later!
-  }, [query]);
-}
+// ✅ switchMap cancels the in-flight request when a new query arrives
+this.query.valueChanges
+  .pipe(
+    debounceTime(300),
+    switchMap((q) => this.http.get<Result[]>(ApiEndpoints.search(q))),
+    takeUntilDestroyed()
+  )
+  .subscribe((r) => this.results.set(r));
 
-// ✅ Use AbortController
-function useSearch() {
-  const [query, setQuery] = useState('');
-  const [results, setResults] = useState([]);
+// ✅ Plain async code: abort the previous request
+let controller: AbortController | undefined;
 
-  useEffect(() => {
-    const controller = new AbortController();
-
-    fetch(`/api/search?q=${query}`, { signal: controller.signal })
-      .then(r => r.json())
-      .then(setResults)
-      .catch(e => {
-        if (e.name !== 'AbortError') throw e;
-      });
-
-    return () => controller.abort();
-  }, [query]);
+async function search(q: string): Promise<Result[]> {
+  controller?.abort();
+  controller = new AbortController();
+  const res = await fetch(`/api/search?q=${encodeURIComponent(q)}`, { signal: controller.signal });
+  return res.json();
 }
 ```
 
@@ -518,7 +511,7 @@ await Promise.all(items.map(processItem));
 ### Generics
 - [ ] Generics have appropriate constraints (extends)
 - [ ] Generic parameters have reasonable defaults
-- [ ] Avoid over-engineering generics (KISS principle)
+- [ ] No unnecessary generic type parameters — keep generics as simple as the call sites need
 
 ### Strict Mode
 - [ ] tsconfig.json enables strict: true

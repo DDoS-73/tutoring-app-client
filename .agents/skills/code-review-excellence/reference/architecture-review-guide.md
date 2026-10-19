@@ -2,6 +2,8 @@
 
 Architecture design review guide to help evaluate whether code architecture is reasonable and design is appropriate.
 
+> Project conventions (`CLAUDE.md`, existing code patterns) override the generic defaults in this guide. File-size limits, directory layout and naming tables apply only where the project sets none.
+
 ## SOLID Principles Checklist
 
 ### S - Single Responsibility Principle (SRP)
@@ -116,7 +118,7 @@ Architecture design review guide to help evaluate whether code architecture is r
 | Anti-Pattern | Review Signals | Recommendation |
 |--------|----------|------|
 | **Golden Hammer** | Using the same technology/pattern for all problems | Select appropriate solution based on problem |
-| **Over-Engineering (Gas Factory)** | Solving simple problems with overly complex solutions, abusing design patterns | YAGNI principle, simple first |
+| **Needless Complexity (Gas Factory)** | Solving simple problems with overly complex solutions, abusing design patterns | The simple direct approach first ([code-simplification.md](code-simplification.md)) |
 | **Boat Anchor** | Unused code written for "might need in the future" | Delete unused code, write when needed |
 | **Copy-Paste Programming** | Identical logic appears in multiple places | Extract common methods or modules |
 
@@ -259,17 +261,15 @@ class MySQLUserRepository implements UserRepository {
 | **Singleton** | Truly requires a globally unique instance (e.g. config management) | Objects that can be passed via dependency injection |
 | **Decorator** | Need to dynamically add responsibilities, avoiding inheritance explosion | Responsibilities fixed, dynamic composition not needed |
 
-### Over-Engineering Warning Signals
+### Pattern Overuse Signals
 
-```
-⚠️ Patternitis Warning Signals:
+Reviewed in SKILL.md Pass C (Simplification and readability); examples in [code-simplification.md](code-simplification.md):
 
-1. Simple if/else replaced with Strategy + Factory + Registry
+1. Simple `if`/`else` replaced with Strategy + Factory + Registry
 2. Interfaces with only a single implementation
 3. Abstract layers added for "might need in the future"
 4. Line count inflates significantly due to pattern application
 5. Onboarding devs take extensive time to understand code structure
-```
 
 ### Review Principles
 
@@ -282,7 +282,7 @@ class MySQLUserRepository implements UserRepository {
 ❌ Pattern Overuse:
 - Using patterns for the sake of patterns
 - Adds unnecessary complexity
-- Violates YAGNI principle
+- Adds complexity no current requirement needs
 ```
 
 ### Review Questions
@@ -304,13 +304,7 @@ class MySQLUserRepository implements UserRepository {
 
 **Data Scalability:**
 - [ ] Does the data model support adding new fields?
-- [ ] Are scenarios involving data volume growth considered?
-- [ ] Do queries have appropriate indexes?
-
-**Load Scalability:**
-- [ ] Can it scale horizontally (adding more instances)?
-- [ ] Are there state dependencies (session, local cache)?
-- [ ] Do database connections use connection pooling?
+- [ ] Are scenarios involving data volume growth considered (lists, caches, payload size)?
 
 ### Extension Point Design Check
 
@@ -455,9 +449,7 @@ When Exceeding Limits:
 | Tool | Purpose | Language Support |
 |------|------|----------|
 | **SonarQube** | Code quality, coupling analysis | Multi-language |
-| **NDepend** | Dependency analysis, architecture rules | .NET |
-| **JDepend** | Package dependency analysis | Java |
-| **Madge** | Module dependency graph | JavaScript/TypeScript |
+| **Madge** | Module dependency graph, circular imports | JavaScript/TypeScript |
 | **ESLint** | Code standards, complexity checks | JavaScript/TypeScript |
 | **CodeScene** | Technical debt, hotspot analysis | Multi-language |
 

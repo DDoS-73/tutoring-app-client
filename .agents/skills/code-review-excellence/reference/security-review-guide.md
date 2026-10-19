@@ -1,265 +1,95 @@
-# Security Review Guide
+# Security Review Guide (Angular / browser client)
 
-Security-focused code review checklist based on OWASP Top 10 and best practices.
+Everything shipped to the browser is public, and everything coming from the network, URL, storage or user is untrusted. The server enforces authorization; the client's job is not to inject, not to leak, and not to pretend to be a security boundary.
 
-## Authentication & Authorization
+## XSS and HTML Injection
 
-### Authentication
-- [ ] Passwords hashed with strong algorithm (bcrypt, argon2)
-- [ ] Password complexity requirements enforced
-- [ ] Account lockout after failed attempts
-- [ ] Secure password reset flow
-- [ ] Multi-factor authentication for sensitive operations
-- [ ] Session tokens are cryptographically random
-- [ ] Session timeout implemented
-
-### Authorization
-- [ ] Authorization checks on every request
-- [ ] Principle of least privilege applied
-- [ ] Role-based access control (RBAC) properly implemented
-- [ ] No privilege escalation paths
-- [ ] Direct object reference checks (IDOR prevention)
-- [ ] API endpoints protected appropriately
-
-### JWT Security
-```typescript
-// ❌ Insecure JWT configuration
-jwt.sign(payload, 'weak-secret');
-
-// ✅ Secure JWT configuration
-jwt.sign(payload, process.env.JWT_SECRET, {
-  algorithm: 'RS256',
-  expiresIn: '15m',
-  issuer: 'your-app',
-  audience: 'your-api'
-});
-
-// ❌ Not verifying JWT properly
-const decoded = jwt.decode(token);  // No signature verification!
-
-// ✅ Verify signature and claims
-const decoded = jwt.verify(token, publicKey, {
-  algorithms: ['RS256'],
-  issuer: 'your-app',
-  audience: 'your-api'
-});
-```
-
-## Input Validation
-
-### SQL Injection Prevention
-```python
-# ❌ Vulnerable to SQL injection
-query = f"SELECT * FROM users WHERE id = {user_id}"
-
-# ✅ Use parameterized queries
-cursor.execute("SELECT * FROM users WHERE id = %s", (user_id,))
-
-# ✅ Use ORM with proper escaping
-User.objects.filter(id=user_id)
-```
-
-### XSS Prevention
-```typescript
-// ❌ Vulnerable to XSS
-element.innerHTML = userInput;
-
-// ✅ Use textContent for plain text
-element.textContent = userInput;
-
-// ✅ Use DOMPurify for HTML
-element.innerHTML = DOMPurify.sanitize(userInput);
-
-// ✅ React automatically escapes (but watch dangerouslySetInnerHTML)
-return <div>{userInput}</div>;  // Safe
-return <div dangerouslySetInnerHTML={{__html: userInput}} />;  // Dangerous!
-```
-
-### Command Injection Prevention
-```python
-# ❌ Vulnerable to command injection
-os.system(f"convert {filename} output.png")
-
-# ✅ Use subprocess with list arguments
-subprocess.run(['convert', filename, 'output.png'], check=True)
-
-# ✅ Validate and sanitize input
-import shlex
-safe_filename = shlex.quote(filename)
-```
-
-### Path Traversal Prevention
-```typescript
-// ❌ Vulnerable to path traversal
-const filePath = `./uploads/${req.params.filename}`;
-
-// ✅ Validate and sanitize path
-const path = require('path');
-const safeName = path.basename(req.params.filename);
-const filePath = path.join('./uploads', safeName);
-
-// Verify it's still within uploads directory
-if (!filePath.startsWith(path.resolve('./uploads'))) {
-  throw new Error('Invalid path');
-}
-```
-
-## Data Protection
-
-### Sensitive Data Handling
-- [ ] No secrets in source code
-- [ ] Secrets stored in environment variables or secret manager
-- [ ] Sensitive data encrypted at rest
-- [ ] Sensitive data encrypted in transit (HTTPS)
-- [ ] PII handled according to regulations (GDPR, etc.)
-- [ ] Sensitive data not logged
-- [ ] Secure data deletion when required
-
-### Configuration Security
-```yaml
-# ❌ Secrets in config files
-database:
-  password: "super-secret-password"
-
-# ✅ Reference environment variables
-database:
-  password: ${DATABASE_PASSWORD}
-```
-
-### Error Messages
-```typescript
-// ❌ Leaking sensitive information
-catch (error) {
-  return res.status(500).json({
-    error: error.stack,  // Exposes internal details
-    query: sqlQuery      // Exposes database structure
-  });
-}
-
-// ✅ Generic error messages
-catch (error) {
-  logger.error('Database error', { error, userId });  // Log internally
-  return res.status(500).json({
-    error: 'An unexpected error occurred'
-  });
-}
-```
-
-## API Security
-
-### Rate Limiting
-- [ ] Rate limiting on all public endpoints
-- [ ] Stricter limits on authentication endpoints
-- [ ] Per-user and per-IP limits
-- [ ] Graceful handling when limits exceeded
-
-### CORS Configuration
-```typescript
-// ❌ Overly permissive CORS
-app.use(cors({ origin: '*' }));
-
-// ✅ Restrictive CORS
-app.use(cors({
-  origin: ['https://your-app.com'],
-  methods: ['GET', 'POST'],
-  credentials: true
-}));
-```
-
-### HTTP Headers
-```typescript
-// Security headers to set
-app.use(helmet({
-  contentSecurityPolicy: {
-    directives: {
-      defaultSrc: ["'self'"],
-      scriptSrc: ["'self'"],
-      styleSrc: ["'self'", "'unsafe-inline'"],
-    }
-  },
-  hsts: { maxAge: 31536000, includeSubDomains: true },
-  noSniff: true,
-  xssFilter: true,
-  frameguard: { action: 'deny' }
-}));
-```
-
-## Cryptography
-
-### Secure Practices
-- [ ] Using well-established algorithms (AES-256, RSA-2048+)
-- [ ] Not implementing custom cryptography
-- [ ] Using cryptographically secure random number generation
-- [ ] Proper key management and rotation
-- [ ] Secure key storage (HSM, KMS)
-
-### Common Mistakes
-```typescript
-// ❌ Weak random generation
-const token = Math.random().toString(36);
-
-// ✅ Cryptographically secure random
-const crypto = require('crypto');
-const token = crypto.randomBytes(32).toString('hex');
-
-// ❌ MD5/SHA1 for passwords
-const hash = crypto.createHash('md5').update(password).digest('hex');
-
-// ✅ Use bcrypt or argon2
-const bcrypt = require('bcrypt');
-const hash = await bcrypt.hash(password, 12);
-```
-
-## Dependency Security
-
-### Checklist
-- [ ] Dependencies from trusted sources only
-- [ ] No known vulnerabilities (npm audit, cargo audit)
-- [ ] Dependencies kept up to date
-- [ ] Lock files committed (package-lock.json, Cargo.lock)
-- [ ] Minimal dependency usage
-- [ ] License compliance verified
-
-### Audit Commands
-```bash
-# Node.js
-npm audit
-npm audit fix
-
-# Python
-pip-audit
-safety check
-
-# Rust
-cargo audit
-
-# General
-snyk test
-```
-
-## Logging & Monitoring
-
-### Secure Logging
-- [ ] No sensitive data in logs (passwords, tokens, PII)
-- [ ] Logs protected from tampering
-- [ ] Appropriate log retention
-- [ ] Security events logged (login attempts, permission changes)
-- [ ] Log injection prevented
+Angular escapes interpolation and sanitizes `[innerHTML]`, `[href]` and `[src]`. Review every place that steps around that.
 
 ```typescript
-// ❌ Logging sensitive data
-logger.info(`User login: ${email}, password: ${password}`);
+// ❌ Disables Angular's sanitizer for user-controlled content
+this.html = this.sanitizer.bypassSecurityTrustHtml(comment);
 
-// ✅ Safe logging
-logger.info('User login attempt', { email, success: true });
+// ❌ Direct DOM writes bypass sanitization entirely
+this.el.nativeElement.innerHTML = comment;
+host.insertAdjacentHTML('beforeend', comment);
+
+// ✅ Bind user text as text
+template: `<p>{{ comment }}</p>`;
 ```
 
-## Security Review Severity Levels
+- [ ] No `bypassSecurityTrust*` on values that contain user or API data
+- [ ] No `nativeElement.innerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function`, string `setTimeout`
+- [ ] `[innerHTML]` with user content is justified — even sanitized markup allows links and images (phishing, layout breakage)
+- [ ] Component libraries that render string inputs as HTML (e.g. ng-zorro modal/confirm/notification `nzTitle`/`nzContent`) receive escaped text or a `TemplateRef`, never raw user text
+- [ ] `bypassSecurityTrustUrl` / `ResourceUrl` never wraps user-controlled URLs
 
-| Severity | Description | Action |
-|----------|-------------|--------|
-| **Critical** | Immediate exploitation possible, data breach risk | Block merge, fix immediately |
-| **High** | Significant vulnerability, requires specific conditions | Block merge, fix before release |
-| **Medium** | Moderate risk, defense in depth concern | Should fix, can merge with tracking |
-| **Low** | Minor issue, best practice violation | Nice to fix, non-blocking |
-| **Info** | Suggestion for improvement | Optional enhancement |
+## Authentication and Tokens
+
+- [ ] Tokens never appear in URLs or query strings (they leak through logs, history and `Referer`)
+- [ ] The HTTP interceptor attaches tokens only to the app's own API — not to assets, CDNs or third-party APIs
+- [ ] Refresh flow: concurrent 401s trigger a single refresh; a failed refresh clears tokens and logs out; the refresh token goes only to the refresh endpoint
+- [ ] Logout clears tokens **and** cached user data (query caches, root-service state) so the next user on the browser sees nothing
+- [ ] Tokens in `localStorage` are readable by any XSS — acceptable only with strict XSS hygiene above
+
+```typescript
+// ❌ Sends the bearer token to any URL the app calls
+return next(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }));
+
+// ✅ Only the app's own API
+const isApi = req.url.startsWith(environment.backendApi) || req.url.startsWith('/');
+return isApi ? next(req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })) : next(req);
+```
+
+## Authorization (Client Side)
+
+- [ ] Guards, hidden buttons and disabled fields are treated as UX, not protection. If an action is protected only by `@if (isAdmin)`, add an Open question asking whether the server enforces it
+- [ ] IDs from the route are user-controlled; the server checks ownership (IDOR), and the client handles 403/404 gracefully
+
+## Untrusted Input
+
+```typescript
+// ❌ Open redirect: ?returnUrl=https://evil.example
+window.location.href = this.route.snapshot.queryParamMap.get('returnUrl')!;
+
+// ✅ Only internal paths
+const raw = this.route.snapshot.queryParamMap.get('returnUrl');
+const target = raw?.startsWith('/') && !raw.startsWith('//') ? raw : '/';
+this.router.navigateByUrl(target);
+```
+
+- [ ] Route and query params validated before use (numeric ids, enum values)
+- [ ] `postMessage` listeners check `event.origin`
+- [ ] File uploads validated for type and size on the client for UX; the server validates for security
+- [ ] Data interpolated into URLs is encoded (`encodeURIComponent` or `HttpParams`)
+
+## Secrets and Data Exposure
+
+- [ ] No API secrets, private keys or service credentials in `src/` or `environment*.ts` — they ship in the bundle
+- [ ] No tokens or PII in `console.*`, error toasts or analytics events
+- [ ] Error UI doesn't echo server stack traces or internal messages
+- [ ] Production source maps are a deliberate choice
+
+## Randomness and Crypto
+
+- [ ] `Math.random()` is not used for anything that must be unguessable — use `crypto.randomUUID()` or `crypto.getRandomValues()`
+- [ ] No custom cryptography; client-side hashing never replaces server-side password hashing
+
+## Links and Embeds
+
+- [ ] External `target="_blank"` links use `rel="noopener noreferrer"`
+- [ ] `<iframe>` only from trusted origins, with `sandbox` where possible
+
+## Dependencies
+
+- [ ] New packages come from trusted, maintained sources with a compatible license; the name is checked for typosquatting
+- [ ] `npm audit` reviewed for new or upgraded packages
+- [ ] Lockfile committed, its diff reviewed, never hand-edited
+
+## Severity Mapping
+
+| Situation                                                                                       | Severity      |
+| ----------------------------------------------------------------------------------------------- | ------------- |
+| Exploitable XSS, token sent to a third party, secret in the bundle                              | 🔴 Critical   |
+| Open redirect, logout leaving user data behind, unescaped user text in an HTML-rendering input  | 🟠 Required   |
+| Defense-in-depth gaps (`noopener`, `Math.random` for non-secret ids, permissive iframe)         | 🟡 Suggestion |

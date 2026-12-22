@@ -1,0 +1,32 @@
+@use "tokens" as *;
+
+@media (max-width: $bp-small) {
+  .ant-modal.teachup-modal--mobile-fullscreen {
+    top: 0;
+    width: 100% !important;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    vertical-align: top;
+
+    .ant-modal-body {
+      padding: 0;
+    }
+
+    .modal-wrapper {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .modal-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+    }
+  }
+}

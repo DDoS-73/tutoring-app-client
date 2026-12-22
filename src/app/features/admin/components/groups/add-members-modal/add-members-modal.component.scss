@@ -1,3 +1,4 @@
+@use "../../../../../../styles/tokens" as *;
 @use "../../../../../../styles/mixins" as mixins;
 
 :host {
@@ -15,6 +16,12 @@
   max-height: 300px;
   overflow-y: auto;
   @include mixins.thin-scrollbar;
+
+  @media (max-width: $bp-small) {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+  }
 }
 
 .pick-row {

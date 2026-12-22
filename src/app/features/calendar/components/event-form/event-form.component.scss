@@ -10,16 +10,12 @@ form {
 
 .time-wrapper {
   display: flex;
+  align-items: flex-end;
   gap: 16px;
   width: 100%;
 
-  @media screen and (max-width: 500px) {
-    flex-direction: column;
-    align-items: center;
-
-    .form-field {
-      width: 100%;
-    }
+  .form-field {
+    min-width: 0;
   }
 }
 

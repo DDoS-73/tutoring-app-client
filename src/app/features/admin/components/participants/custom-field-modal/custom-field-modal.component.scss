@@ -12,8 +12,11 @@
   }
 
   .modal-body {
-    max-height: 70vh;
     overflow-y: auto;
+
+    @media (min-width: $bp-tablet) {
+      max-height: 70vh;
+    }
   }
 }
 

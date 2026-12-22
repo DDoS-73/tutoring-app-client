@@ -9,6 +9,7 @@ import { AdditionalInfoFormComponent } from '../additional-info-form/additional-
 @Component({
   selector: 'app-participant-form',
   templateUrl: './participant-form.component.html',
+  styleUrl: './participant-form.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [ReactiveFormsModule, NzIconModule, AdditionalInfoFormComponent],
 })

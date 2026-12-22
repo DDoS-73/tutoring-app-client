@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzModalModule, NzModalRef, NzModalService } from 'ng-zorro-antd/modal';
+import { MODAL_CLASS } from '../../../../shared/models/modal.const';
 import { CalendarEvent } from '../../models/calendar-event.model';
 import { Tile } from '../../models/tile.model';
 import { DateService } from '../../services/date.service';
@@ -70,7 +71,7 @@ export class CalendarBodyComponent {
       nzData: { calendarEvent },
       nzCentered: true,
       nzAutofocus: null,
-      nzClassName: 'teachup-modal',
+      nzClassName: MODAL_CLASS.form,
     });
   }
 
@@ -85,7 +86,7 @@ export class CalendarBodyComponent {
       },
       nzCentered: true,
       nzAutofocus: null,
-      nzClassName: 'teachup-modal',
+      nzClassName: MODAL_CLASS.form,
     });
   }
 

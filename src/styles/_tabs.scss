@@ -1,4 +1,5 @@
 @use "tokens" as *;
+@use "mixins";
 
 $tab-track-bg: $color-track;
 $tab-pill-bg: linear-gradient(180deg, $color-accent-dark, #3f2d26);
@@ -69,6 +70,7 @@ $tab-pill-bg: linear-gradient(180deg, $color-accent-dark, #3f2d26);
     font-size: 13px;
     font-weight: 600;
     white-space: nowrap;
+    @include mixins.touch-height;
 
     // ng-zorro paints its own blue here; the pill already signals the state.
     &:active,

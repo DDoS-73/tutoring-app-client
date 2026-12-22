@@ -15,6 +15,7 @@ import {
   LogoutOutline,
   MailOutline,
   MenuOutline,
+  EllipsisOutline,
   HolderOutline,
   IdcardOutline,
   PlusOutline,
@@ -29,10 +30,14 @@ import { NZ_DATE_CONFIG } from 'ng-zorro-antd/i18n';
 import { NZ_ICONS } from 'ng-zorro-antd/icon';
 import { NzModalModule } from 'ng-zorro-antd/modal';
 
+// Read once at startup by pointer type, so rotating a phone doesn't move the messages.
+const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+
 const nzConfig: NzConfig = {
   notification: {
-    nzPlacement: 'bottom',
-    nzBottom: '10px',
+    ...(isTouchDevice
+      ? { nzPlacement: 'top', nzTop: 'calc(env(safe-area-inset-top) + 10px)' }
+      : { nzPlacement: 'bottom', nzBottom: '10px' }),
     nzMaxStack: 3,
     nzDuration: 4500,
     nzPauseOnHover: true,
@@ -74,6 +79,7 @@ export default [
       ReloadOutline,
       MenuOutline,
       HolderOutline,
+      EllipsisOutline,
     ],
   },
 ];

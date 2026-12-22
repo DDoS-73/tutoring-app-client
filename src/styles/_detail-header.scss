@@ -1,0 +1,152 @@
+@use "tokens" as *;
+@use "mixins";
+
+@mixin detail-header {
+  :host {
+    display: block;
+  }
+
+  .spinner-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 320px;
+    padding: 48px 24px;
+  }
+
+  .detail-shell {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .back-link {
+    display: none;
+  }
+
+  .detail-body {
+    padding: 30px 30px 48px;
+    max-width: 840px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .detail-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid $color-border;
+  }
+
+  .detail-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .avatar-large {
+    @include mixins.avatar(64px, 18px);
+
+    &.av--group {
+      border-radius: 14px;
+      background: $color-bg-overlay-avatar;
+      border: 1px solid $color-border-input;
+      color: $color-accent;
+    }
+  }
+
+  .detail-header-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .detail-name {
+    font-size: 24px;
+    font-weight: 700;
+    color: $color-text-main;
+    margin: 0;
+    letter-spacing: -0.24px;
+    overflow-wrap: anywhere;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 10px;
+  }
+
+  .detail-action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 14px;
+    border: 1px solid $color-border-input;
+    border-radius: 11px;
+    background: transparent;
+    color: $color-accent;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      color 0.15s;
+    @include mixins.touch-height;
+
+    &:hover:not(:disabled) {
+      background: rgba(214, 194, 161, 0.08);
+      color: $color-text-main;
+    }
+  }
+
+  @include mixins.phone-layout {
+    :host {
+      height: 100%;
+    }
+
+    .detail-shell {
+      height: 100%;
+    }
+
+    .detail-body {
+      flex: 1;
+      padding: 20px 16px 36px;
+      overflow-y: auto;
+    }
+
+    .back-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 50px;
+      padding: 0 24px;
+      border: none;
+      border-bottom: 1px solid $color-border;
+      background: $color-bg-card;
+      color: $color-text-link;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+
+      &:hover {
+        color: $color-text-main;
+      }
+    }
+
+    .detail-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+  }
+
+  @include mixins.two-pane {
+    .detail-body {
+      padding: 20px;
+    }
+  }
+}

@@ -6,7 +6,11 @@
         @for (field of fields; track field.id) {
           <div class="detail-row">
             <span class="row-label">{{ field.name }}</span>
-            <span class="row-value" [class.empty]="!field.displayValue">{{ field.displayValue ?? notProvided }}</span>
+            @if (field.telHref; as href) {
+              <a class="row-value" [href]="href">{{ field.displayValue }}</a>
+            } @else {
+              <span class="row-value" [class.empty]="!field.displayValue">{{ field.displayValue ?? notProvided }}</span>
+            }
           </div>
         }
       </div>

@@ -10,13 +10,13 @@
           <ng-container *ngTemplateOutlet="valueTpl; context: { $implicit: p.dateOfBirth | date: dateFormat }" />
         }
         @case (BasicFieldKey.Contact) {
-          <ng-container *ngTemplateOutlet="valueTpl; context: { $implicit: p.contact | phone }" />
+          <ng-container *ngTemplateOutlet="phoneTpl; context: { $implicit: p.contact, styleClass: 'row-value' }" />
         }
         @case (BasicFieldKey.ParentContact) {
           <span class="row-values">
             <ng-container *ngTemplateOutlet="valueTpl; context: { $implicit: p.parentContact?.name }" />
-            @if (p.parentContact?.phone | phone; as phone) {
-              <span class="row-secondary">{{ phone }}</span>
+            @if (p.parentContact?.phone; as phone) {
+              <ng-container *ngTemplateOutlet="phoneTpl; context: { $implicit: phone, styleClass: 'row-secondary' }" />
             }
           </span>
         }
@@ -29,4 +29,12 @@
 
 <ng-template #valueTpl let-value>
   <span class="row-value" [class.empty]="!value">{{ value || notProvided }}</span>
+</ng-template>
+
+<ng-template #phoneTpl let-phone let-styleClass="styleClass">
+  @if (PhoneUtils.toTelHref(phone); as href) {
+    <a [class]="styleClass" [href]="href">{{ phone | phone }}</a>
+  } @else {
+    <span [class]="styleClass" [class.empty]="!phone">{{ (phone | phone) ?? notProvided }}</span>
+  }
 </ng-template>

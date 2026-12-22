@@ -45,5 +45,37 @@
     >
       <nz-icon nzType="delete" nzTheme="outline" />
     </button>
+    <button
+      class="menu-btn"
+      type="button"
+      nz-dropdown
+      nzTrigger="click"
+      nzPlacement="bottomRight"
+      nzBackdrop
+      [nzDropdownMenu]="rowMenu"
+      [attr.aria-label]="'Actions for ' + participant().name"
+    >
+      <nz-icon nzType="ellipsis" nzTheme="outline" />
+    </button>
   </div>
 }
+
+<nz-dropdown-menu #rowMenu="nzDropdownMenu">
+  <ul nz-menu>
+    @if (archived()) {
+      <li nz-menu-item class="row-menu-item" [nzDisabled]="unarchivePending()" (click)="onUnarchiveClick($event)">
+        <nz-icon nzType="container" nzTheme="outline" />
+        Restore
+      </li>
+    } @else {
+      <li nz-menu-item class="row-menu-item" [nzDisabled]="archivePending()" (click)="onArchiveClick($event)">
+        <nz-icon nzType="container" nzTheme="outline" />
+        Archive
+      </li>
+    }
+    <li nz-menu-item nzDanger class="row-menu-item" [nzDisabled]="deletePending()" (click)="onDeleteClick($event)">
+      <nz-icon nzType="delete" nzTheme="outline" />
+      Delete
+    </li>
+  </ul>
+</nz-dropdown-menu>

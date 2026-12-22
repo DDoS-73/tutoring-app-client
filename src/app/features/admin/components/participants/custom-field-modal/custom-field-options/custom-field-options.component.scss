@@ -36,15 +36,22 @@
   flex-shrink: 0;
   color: $color-text-muted;
   cursor: grab;
+  @include mixins.touch-target-coarse;
 }
 
 .remove-btn {
   @include mixins.icon-button($color-text-main);
   flex-shrink: 0;
+  @include mixins.touch-target-coarse;
 }
 
 .add-btn {
   @include mixins.link-button;
+  @include mixins.touch-target-coarse;
+  @include mixins.touch-device {
+    // Adds to the host's 8px gap, so the tap area clears the row above.
+    margin-top: 4px;
+  }
 }
 
 :host .field-hint {

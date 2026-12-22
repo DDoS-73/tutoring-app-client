@@ -17,7 +17,7 @@
   overflow-y: auto;
   @include mixins.thin-scrollbar;
 
-  @media (max-width: $bp-small) {
+  @include mixins.phone-layout {
     flex: 1;
     min-height: 0;
     max-height: none;

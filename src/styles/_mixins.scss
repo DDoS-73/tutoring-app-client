@@ -1,5 +1,38 @@
 @use "tokens" as *;
 
+@mixin touch-device {
+  @media (pointer: coarse) {
+    @content;
+  }
+}
+
+@mixin touch-height {
+  @include touch-device {
+    min-height: 44px;
+  }
+}
+
+@mixin touch-square {
+  @include touch-device {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+// A phone in either orientation. Every comma branch must repeat its full conditions.
+@mixin phone-layout {
+  @media (max-width: $bp-small), (pointer: coarse) and (max-height: $phone-landscape-height) {
+    @content;
+  }
+}
+
+@mixin two-pane {
+  @media (min-width: $bp-tablet) and (max-width: $bp-desktop) and (min-height: $phone-landscape-height + 0.02px),
+    (min-width: $bp-tablet) and (max-width: $bp-desktop) and (pointer: fine) {
+    @content;
+  }
+}
+
 @mixin surface-card {
   background: $color-bg-card;
   border: 1px solid $color-border;
@@ -136,9 +169,7 @@
   color: $color-text-muted;
 }
 
-@mixin touch-target($size: 44px) {
-  position: relative;
-
+@mixin tap-area($size: 44px) {
   &::after {
     content: "";
     position: absolute;
@@ -147,6 +178,31 @@
     width: max(100%, $size);
     height: max(100%, $size);
     transform: translate(-50%, -50%);
+  }
+}
+
+@mixin touch-target($size: 44px) {
+  position: relative;
+  @include tap-area($size);
+}
+
+@mixin touch-target-coarse {
+  @include touch-device {
+    @include touch-target;
+  }
+}
+
+// The element in the selectors makes them win over the detail card's `.row-value` colour.
+@mixin phone-link {
+  a.row-value,
+  a.row-secondary {
+    color: $color-accent;
+    @include touch-target-coarse;
+
+    &:hover {
+      color: $color-accent;
+      text-decoration: underline;
+    }
   }
 }
 

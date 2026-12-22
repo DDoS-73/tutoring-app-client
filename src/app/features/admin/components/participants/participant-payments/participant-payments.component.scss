@@ -36,6 +36,7 @@
     background 0.15s,
     color 0.15s,
     border-color 0.15s;
+  @include mixins.touch-square;
 
   &:hover {
     background: rgba(214, 194, 161, 0.08);
@@ -296,11 +297,13 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1280px) {
   .metrics-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+}
 
+@media (max-width: $bp-small) {
   .lessons-table {
     th,
     td {

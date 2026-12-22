@@ -1,8 +1,8 @@
+import { CdkScrollable } from '@angular/cdk/scrolling';
 import { Component, inject, input, output, viewChild } from '@angular/core';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzModalService } from 'ng-zorro-antd/modal';
-import { NzNotificationService } from 'ng-zorro-antd/notification';
 import { take } from 'rxjs';
 import { Option } from '../../../../shared/models/option';
 import { ChangeEventMode } from '../../const/change-event-mode';
@@ -17,7 +17,7 @@ import { EventFormComponent } from '../event-form/event-form.component';
   selector: 'app-update-event-modal',
   templateUrl: './update-event-modal.component.html',
   styleUrl: './update-event-modal.component.scss',
-  imports: [EventFormComponent, NzButtonModule, NzIconModule],
+  imports: [CdkScrollable, EventFormComponent, NzButtonModule, NzIconModule],
 })
 export class UpdateEventModalComponent {
   private eventForm = viewChild.required<EventFormComponent>(EventFormComponent);
@@ -28,7 +28,6 @@ export class UpdateEventModalComponent {
 
   private readonly eventService = inject(EventService);
   private readonly dialog = inject(NzModalService);
-  private readonly notificationService = inject(NzNotificationService);
 
   protected isUpdating = this.eventService.updateEventMutation.isPending;
   protected isDeleting = this.eventService.deleteEventMutation.isPending;
@@ -45,12 +44,7 @@ export class UpdateEventModalComponent {
 
     if (eventForm.invalid || !event.id) {
       if (eventForm.invalid) {
-        eventForm.markAllAsTouched();
-        if (eventForm.errors?.['invalidTimeRange']) {
-          this.notificationService.error('Помилка', 'Час закінчення повинен бути пізніше часу початку');
-        } else {
-          this.notificationService.error('Помилка', 'Заповніть всі поля');
-        }
+        this.eventForm().showErrors();
       }
       return;
     }

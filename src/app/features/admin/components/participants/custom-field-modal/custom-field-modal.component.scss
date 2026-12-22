@@ -10,14 +10,6 @@
     flex: 1;
     font-size: 16.5px;
   }
-
-  .modal-body {
-    overflow-y: auto;
-
-    @media (min-width: $bp-tablet) {
-      max-height: 70vh;
-    }
-  }
 }
 
 .type-grid {
@@ -39,6 +31,7 @@
       background $transition-fast,
       color $transition-fast,
       border-color $transition-fast;
+    @include mixins.touch-height;
 
     &.active {
       background: $color-bg-overlay-avatar;

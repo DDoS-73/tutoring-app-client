@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { NzDropDownModule } from 'ng-zorro-antd/dropdown';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { NzMenuModule } from 'ng-zorro-antd/menu';
 import { ParticipantRow } from '../../../../../shared/models/participant-row.model';
 import { SelectableRowDirective } from '../../../directives/selectable-row.directive';
 
@@ -9,7 +11,7 @@ import { SelectableRowDirective } from '../../../directives/selectable-row.direc
   templateUrl: './participant-row.component.html',
   styleUrl: './participant-row.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NzIconModule, RouterLink],
+  imports: [NzDropDownModule, NzIconModule, NzMenuModule, RouterLink],
   host: {
     '[class.row-item--archived]': 'archived()',
   },
@@ -30,16 +32,20 @@ export class ParticipantRowComponent {
 
   protected onArchiveClick(event: MouseEvent): void {
     event.stopPropagation();
+    // Disabled menu items still fire (click).
+    if (this.archivePending()) return;
     this.archive.emit();
   }
 
   protected onUnarchiveClick(event: MouseEvent): void {
     event.stopPropagation();
+    if (this.unarchivePending()) return;
     this.unarchive.emit();
   }
 
   protected onDeleteClick(event: MouseEvent): void {
     event.stopPropagation();
+    if (this.deletePending()) return;
     this.delete.emit();
   }
 }

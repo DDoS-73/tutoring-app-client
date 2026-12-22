@@ -64,7 +64,13 @@
           <button class="select-btn" type="button" (click)="onEnterSelectMode()">
             <span>Select</span>
           </button>
-          <button class="add-btn" type="button" [disabled]="createMutation.isPending()" (click)="onAddParticipant()">
+          <button
+            class="add-btn"
+            type="button"
+            aria-label="Add participant"
+            [disabled]="createMutation.isPending()"
+            (click)="onAddParticipant()"
+          >
             <nz-icon nzType="plus" />
             <span>Add</span>
           </button>

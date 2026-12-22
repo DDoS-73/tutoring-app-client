@@ -52,11 +52,6 @@ export class AddParticipantModalComponent {
     return this.form.invalid;
   });
 
-  protected readonly showInvalidHint = computed(() => {
-    this.formChanges();
-    return this.form.invalid && (this.form.dirty || this.form.touched);
-  });
-
   constructor() {
     ModalUtils.blockCloseWhile(this.modalRef, this.isPending);
   }

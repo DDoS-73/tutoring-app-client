@@ -6,7 +6,7 @@
     </button>
   </header>
 
-  <div class="modal-body" [formGroup]="form">
+  <div class="modal-body" [formGroup]="form" cdkScrollable>
     <div class="form-field">
       <label class="field-label" for="customFieldName">Field name <span class="required">*</span></label>
       <div class="input-wrap" [class.error]="nameInvalid() || nameLength() >= maxLength">

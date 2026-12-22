@@ -29,6 +29,9 @@
   display: flex;
   align-items: center;
   gap: 2px;
+  @include mixins.touch-device {
+    gap: 17px;
+  }
 }
 
 .all-pill {
@@ -46,6 +49,7 @@
 
 .icon-btn {
   @include mixins.icon-button;
+  @include mixins.touch-target-coarse;
 }
 
 .empty {
@@ -54,4 +58,5 @@
 
 .add-btn {
   @include mixins.link-button;
+  @include mixins.touch-target-coarse;
 }

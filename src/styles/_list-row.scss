@@ -1,0 +1,62 @@
+@use "tokens" as *;
+@use "mixins";
+
+@mixin list-row {
+  :host {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    height: 62px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+
+    &:hover {
+      background: rgba(214, 194, 161, 0.08);
+    }
+
+    &.selected,
+    &.checked {
+      background: rgba(214, 194, 161, 0.13);
+      border: 1px solid rgba(214, 194, 161, 0.28);
+    }
+
+    &.is-selecting {
+      grid-template-columns: 24px 40px 1fr;
+    }
+  }
+
+  .row-link {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .checkbox-container {
+    @include mixins.checkbox;
+    position: relative;
+    z-index: 1;
+  }
+
+  .av {
+    @include mixins.avatar(40px, 12.5px);
+
+    &--group {
+      border-radius: 10px;
+      background: $color-bg-overlay-avatar;
+      border: 1px solid $color-border-input;
+      color: $color-accent;
+    }
+  }
+
+  .pname {
+    @include mixins.truncated-name(14.5px);
+  }
+}

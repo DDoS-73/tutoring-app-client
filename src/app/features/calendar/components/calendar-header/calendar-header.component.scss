@@ -1,4 +1,5 @@
 @use "../../../../../styles/variables" as *;
+@use "../../../../../styles/mixins" as mixins;
 
 :host {
   display: grid;
@@ -86,6 +87,7 @@ button:focus-visible {
 }
 .arrow-btn {
   width: 36px;
+  @include mixins.touch-square;
 }
 .today-btn {
   padding: 0 14px;
@@ -93,6 +95,7 @@ button:focus-visible {
   font-weight: 600;
   margin-left: 4px;
   white-space: nowrap;
+  @include mixins.touch-height;
 }
 
 .week-pill {
@@ -107,6 +110,7 @@ button:focus-visible {
   color: $color-text-main;
   white-space: nowrap;
   margin: 0 4px;
+  @include mixins.touch-height;
 
   &.open {
     background: rgba($color-primary, 0.08);
@@ -129,6 +133,7 @@ button:focus-visible {
   border: 1px solid $color-border;
   background: $color-bg-input;
   color: $color-primary;
+  @include mixins.touch-square;
 }
 @media (hover: hover) {
   .profile-btn:hover {

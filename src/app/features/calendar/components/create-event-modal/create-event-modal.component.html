@@ -16,7 +16,7 @@
   </header>
 
   <!-- Body -->
-  <div class="modal-body">
+  <div class="modal-body" cdkScrollable>
     <app-event-form [event]="event()" [students]="participants() ?? []" [groups]="groups() ?? []"></app-event-form>
   </div>
 

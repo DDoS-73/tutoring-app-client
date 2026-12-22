@@ -1,6 +1,20 @@
-@use "tokens" as *;
+@use "mixins";
 
-@media (max-width: $bp-small) {
+.teachup-modal--mobile-fullscreen {
+  .modal-wrapper {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 48px);
+  }
+
+  .modal-body {
+    min-height: 0;
+    overflow-y: auto;
+    @include mixins.thin-scrollbar;
+  }
+}
+
+@include mixins.phone-layout {
   .ant-modal.teachup-modal--mobile-fullscreen {
     top: 0;
     width: 100% !important;
@@ -14,9 +28,8 @@
     }
 
     .modal-wrapper {
-      display: flex;
-      flex-direction: column;
       height: 100dvh;
+      max-height: none;
       padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
       border: none;
       border-radius: 0;
@@ -25,8 +38,6 @@
 
     .modal-body {
       flex: 1;
-      min-height: 0;
-      overflow-y: auto;
     }
   }
 }

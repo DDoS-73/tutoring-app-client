@@ -1,10 +1,13 @@
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
   DestroyRef,
   effect,
+  ElementRef,
   inject,
+  Injector,
   input,
   OnInit,
   signal,
@@ -13,7 +16,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NzAutocompleteModule } from 'ng-zorro-antd/auto-complete';
 import { NzDatePickerComponent } from 'ng-zorro-antd/date-picker';
-import { NzNotificationService } from 'ng-zorro-antd/notification';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { TimePickerComponent } from '../../../../shared/components/time-picker/time-picker.component';
@@ -47,8 +49,11 @@ export class EventFormComponent implements OnInit {
   public students = input.required<Participant[]>();
   public groups = input.required<Group[]>();
 
-  private readonly notificationService = inject(NzNotificationService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly injector = inject(Injector);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  protected readonly saveAttempted = signal(false);
 
   public eventForm: FormGroup<EventFormControls> = new FormGroup(
     {
@@ -97,6 +102,16 @@ export class EventFormComponent implements OnInit {
     return EventOwnerOption.toPayload(this.participantControl.value, this.allOptions(), this.lockedKind());
   }
 
+  public showErrors(): void {
+    this.eventForm.markAllAsTouched();
+    this.saveAttempted.set(true);
+    afterNextRender(() => this.scrollToFirstError(), { injector: this.injector });
+  }
+
+  private scrollToFirstError(): void {
+    this.host.nativeElement.querySelector('.error-msg')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
   protected readonly CalendarConfig = CalendarConfig;
   protected readonly RECURRENCE_OPTIONS = RECURRENCE_OPTIONS;
   protected readonly TILE_COLORS_OPTIONS = TILE_COLORS_OPTIONS;
@@ -142,7 +157,6 @@ export class EventFormComponent implements OnInit {
       const endTime = new Date(startTime);
       endTime.setMinutes(endTime.getMinutes() + 50);
       this.endTimeControl.setValue(endTime);
-      this.notificationService.info('Увага', 'Час закінчення встановлено на 50 хвилин після початку');
     });
   }
 

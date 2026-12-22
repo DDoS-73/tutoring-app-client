@@ -103,6 +103,10 @@ export class CustomField {
     }
   }
 
+  public get telHref(): string | null {
+    return this.type === CustomFieldType.Contact ? PhoneUtils.toTelHref(this.value) : null;
+  }
+
   public get deleteConfirmText(): string {
     return this.isForAll
       ? 'This will remove this field and its saved values from all student profiles.'

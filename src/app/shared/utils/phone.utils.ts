@@ -14,4 +14,9 @@ export class PhoneUtils {
     if (!phone) return null;
     return phone.length > PhoneUtils.LOCAL_PHONE_LENGTH ? `+${phone}` : phone;
   }
+
+  public static toTelHref(phone: string | null | undefined): string | null {
+    if (!phone || !PhoneUtils.isValid(phone)) return null;
+    return `tel:${PhoneUtils.toDisplay(phone)}`;
+  }
 }

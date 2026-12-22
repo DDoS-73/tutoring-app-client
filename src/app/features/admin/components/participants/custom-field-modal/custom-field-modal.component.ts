@@ -1,3 +1,4 @@
+import { CdkScrollable } from '@angular/cdk/scrolling';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
@@ -22,7 +23,7 @@ import { CustomFieldOptionsComponent } from './custom-field-options/custom-field
   templateUrl: './custom-field-modal.component.html',
   styleUrl: './custom-field-modal.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, NzIconModule, InputFormatDirective, CustomFieldOptionsComponent],
+  imports: [CdkScrollable, ReactiveFormsModule, NzIconModule, InputFormatDirective, CustomFieldOptionsComponent],
 })
 export class CustomFieldModalComponent {
   private readonly modalRef = inject<NzModalRef<CustomFieldModalComponent, boolean>>(NzModalRef);

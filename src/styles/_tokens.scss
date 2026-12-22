@@ -21,8 +21,10 @@ $drawer-width: 280px;
 // Breakpoints
 $bp-desktop: 1024px;
 $bp-tablet: 768px;
-$bp-small: 767px;
+// Not 767px: a zoomed window can be 767.2px wide and would match neither side of the breakpoint.
+$bp-small: 767.98px;
 $bp-mobile: 500px;
+$phone-landscape-height: 500px;
 
 // Elevation & motion
 $z-overlay: 1050;

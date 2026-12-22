@@ -1,4 +1,5 @@
 @use "tokens" as *;
+@use "mixins";
 
 .modal-wrapper {
   background: $color-bg-overlay;
@@ -77,6 +78,7 @@
     transition:
       background 0.15s,
       color 0.15s;
+    @include mixins.touch-target-coarse;
 
     &:hover {
       background: rgba(214, 194, 161, 0.08);

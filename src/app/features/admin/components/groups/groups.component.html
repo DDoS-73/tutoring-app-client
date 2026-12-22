@@ -25,7 +25,13 @@
           <button class="select-btn" type="button" (click)="selection.enter()">
             <span>Select</span>
           </button>
-          <button class="add-btn" type="button" [disabled]="createMutation.isPending()" (click)="onNewGroup()">
+          <button
+            class="add-btn"
+            type="button"
+            aria-label="New group"
+            [disabled]="createMutation.isPending()"
+            (click)="onNewGroup()"
+          >
             <nz-icon nzType="plus" />
             <span>New group</span>
           </button>

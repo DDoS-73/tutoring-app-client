@@ -9,6 +9,7 @@ import {
   NOT_PROVIDED,
 } from '../../../../../shared/models/basic-field.model';
 import { Participant } from '../../../../../shared/models/participant.model';
+import { PhoneUtils } from '../../../../../shared/utils/phone.utils';
 
 @Component({
   selector: 'app-participant-additional-info',
@@ -24,6 +25,7 @@ export class ParticipantAdditionalInfoComponent {
   protected readonly labels = BASIC_FIELD_LABELS;
   protected readonly dateFormat = DISPLAY_DATE_FORMAT;
   protected readonly notProvided = NOT_PROVIDED;
+  protected readonly PhoneUtils = PhoneUtils;
 
   protected readonly visibleFields = computed(() => {
     const hidden = this.participant().hiddenBasicFields ?? [];

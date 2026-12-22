@@ -1,6 +1,7 @@
 @use "../../../../../styles/tokens" as *;
 @use "../../../../../styles/master-detail" as md;
 @use "../../../../../styles/tabs" as tabs;
+@use "../../../../../styles/mixins" as mixins;
 
 @include md.list-pane;
 
@@ -61,8 +62,24 @@
   color: $color-accent-dark;
 }
 
-@media (max-width: 768px) {
+@include mixins.phone-layout {
   ::ng-deep .ant-tabs-nav {
     margin: 0 16px 14px !important;
+  }
+}
+
+@include mixins.two-pane {
+  .tabs ::ng-deep {
+    .ant-tabs-nav {
+      margin: 0 16px 14px;
+    }
+
+    .ant-tabs-tab .ant-tabs-tab-btn {
+      padding: 0 4px;
+    }
+  }
+
+  .select-all-btn {
+    padding: 0 0 0 8px;
   }
 }

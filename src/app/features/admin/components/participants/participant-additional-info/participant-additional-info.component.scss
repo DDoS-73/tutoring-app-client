@@ -24,6 +24,8 @@
   color: $color-text-muted-light;
 }
 
+@include mixins.phone-link;
+
 .all-hidden {
   @include mixins.empty-text;
 }

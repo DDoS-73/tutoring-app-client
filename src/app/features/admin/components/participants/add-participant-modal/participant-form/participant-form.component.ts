@@ -1,3 +1,4 @@
+import { CdkScrollable } from '@angular/cdk/scrolling';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { NzIconModule } from 'ng-zorro-antd/icon';
@@ -11,7 +12,7 @@ import { AdditionalInfoFormComponent } from '../additional-info-form/additional-
   templateUrl: './participant-form.component.html',
   styleUrl: './participant-form.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ReactiveFormsModule, NzIconModule, AdditionalInfoFormComponent],
+  imports: [CdkScrollable, ReactiveFormsModule, NzIconModule, AdditionalInfoFormComponent],
 })
 export class ParticipantFormComponent {
   public readonly form = input.required<ParticipantForm>();

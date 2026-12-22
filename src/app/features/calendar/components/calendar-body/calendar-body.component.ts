@@ -91,7 +91,10 @@ export class CalendarBodyComponent {
 
   private _getIsDataLoading(): Signal<boolean> {
     return computed(
-      () => this.eventService.eventsQuery.isFetching() || this.eventService.participantsQuery.isFetching()
+      () =>
+        this.eventService.eventsQuery.isFetching() ||
+        this.eventService.participantsQuery.isFetching() ||
+        this.eventService.groupsQuery.isFetching()
     );
   }
 

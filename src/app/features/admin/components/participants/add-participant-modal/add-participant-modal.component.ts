@@ -6,7 +6,6 @@ import { NzNotificationService } from 'ng-zorro-antd/notification';
 import { ParticipantDto } from '../../../../../core/api/participant.api';
 import { ParticipantService } from '../../../../../core/services/participant.service';
 import { ParticipantRow } from '../../../../../shared/models/participant-row.model';
-import { EventParticipantType } from '../../../../../shared/models/participant.model';
 import { FormUtils, ModalUtils, StringUtils } from '../../../../../shared/utils';
 import { CustomFieldOwner } from '../../../models/custom-field-modal.model';
 import { ParticipantModalResult } from '../../../models/participant-modal.model';
@@ -35,8 +34,6 @@ export class AddParticipantModalComponent {
   protected readonly editData = inject<ParticipantRow | null>(NZ_MODAL_DATA, { optional: true });
   protected readonly isEdit = !!this.editData;
   protected readonly customFieldsOwner = CustomFieldOwner.of(this.editData);
-
-  protected readonly EventParticipantType = EventParticipantType;
 
   protected readonly form = new ParticipantForm(this.editData);
   private readonly formChanges = FormUtils.events(this.form);
@@ -119,9 +116,9 @@ export class AddParticipantModalComponent {
     }
   }
 
-  private failEdit(message = 'Failed to save changes. Please try again.'): void {
+  private failEdit(message?: string): void {
     this.saving.set(false);
-    this.notification.error('Error', message);
+    if (message) this.notification.error('Error', message);
   }
 
   private saveCreate(dto: ParticipantDto): void {
@@ -130,10 +127,7 @@ export class AddParticipantModalComponent {
         this.notification.success('Success', 'Participant added successfully.');
         this.modalRef.close(true);
       },
-      onError: (error) => {
-        this.form.applyServerErrors(error);
-        this.notification.error('Error', 'Failed to add participant. Please try again.');
-      },
+      onError: (error) => this.form.applyServerErrors(error),
     });
   }
 }

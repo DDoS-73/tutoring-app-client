@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "ask": ["Bash(git push *)", "PowerShell(git push *)"],
+    "deny": [
+      "Bash(git reset *--hard*)",
+      "Bash(git clean *)",
+      "Bash(git restore *)",
+      "Bash(git checkout -- *)",
+      "Bash(git checkout * -- *)",
+      "Bash(git checkout .)",
+      "Bash(git stash drop *)",
+      "Bash(git stash clear *)",
+      "PowerShell(git reset *--hard*)",
+      "PowerShell(git clean *)",
+      "PowerShell(git restore *)",
+      "PowerShell(git checkout -- *)",
+      "PowerShell(git checkout * -- *)",
+      "PowerShell(git checkout .)",
+      "PowerShell(git stash drop *)",
+      "PowerShell(git stash clear *)"
+    ]
+  }
+}

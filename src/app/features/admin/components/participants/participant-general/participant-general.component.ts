@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { NzIconModule } from 'ng-zorro-antd/icon';
-import { EventParticipantType } from '../../../../../shared/models/participant.model';
 import { ParticipantAdditionalInfoComponent } from '../participant-additional-info/participant-additional-info.component';
 import { ParticipantCustomFieldsComponent } from '../participant-custom-fields/participant-custom-fields.component';
 import { ParticipantDetailService } from '../participant-detail/participant-detail.service';
@@ -15,6 +14,5 @@ import { ParticipantDetailService } from '../participant-detail/participant-deta
 export class ParticipantGeneralComponent {
   private readonly participantDetail = inject(ParticipantDetailService);
 
-  protected readonly EventParticipantType = EventParticipantType;
   protected readonly participant = this.participantDetail.participant;
 }

@@ -21,4 +21,5 @@ export class AdminNavComponent {
   public readonly signOut = output<void>();
 
   protected readonly participantsPath = AdminPages.Participants;
+  protected readonly groupsPath = AdminPages.Groups;
 }

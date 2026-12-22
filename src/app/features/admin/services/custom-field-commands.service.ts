@@ -25,10 +25,10 @@ export class CustomFieldCommandsService {
       okText: 'Delete',
       iconType: 'delete',
       onOk: () =>
-        new Promise((resolve, reject) => {
+        new Promise((resolve) => {
           this.customFieldService.deleteMutation.mutate(field.id, {
             onSuccess: () => resolve(true),
-            onError: () => reject(),
+            onError: () => resolve(true),
           });
         }),
     });

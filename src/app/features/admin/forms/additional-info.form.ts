@@ -69,10 +69,6 @@ export class AdditionalInfoForm extends FormGroup<{
     });
   }
 
-  public static empty(): AdditionalInfoDto {
-    return { dateOfBirth: null, contact: null, parentContact: null, hiddenBasicFields: [] };
-  }
-
   public get hiddenKeys(): ReadonlySet<BasicFieldKey> {
     return new Set(this.controls.hiddenBasicFields.value);
   }

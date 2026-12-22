@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { lastValueFrom, map } from 'rxjs';
 import { BasicFieldKey, ParentContact } from '../../shared/models/basic-field.model';
-import { EventParticipantType, Participant } from '../../shared/models/participant.model';
+import { Participant } from '../../shared/models/participant.model';
 import { ApiUrl } from './api-url';
 import { ApiEndpoints } from './endpoints';
 
@@ -15,7 +15,6 @@ export interface AdditionalInfoDto {
 
 export interface ParticipantDto extends AdditionalInfoDto {
   name: string;
-  type: EventParticipantType;
   price: number;
 }
 

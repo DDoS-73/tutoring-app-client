@@ -1,0 +1,7 @@
+@use "../../../../../../styles/master-detail" as md;
+
+@include md.detail-header;
+
+app-group-members {
+  margin-top: 24px;
+}

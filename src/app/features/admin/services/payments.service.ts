@@ -6,7 +6,7 @@ import { ApiUrl } from '../../../core/api/api-url';
 import { ApiEndpoints } from '../../../core/api/endpoints';
 import { QueryKeys } from '../../../core/api/query-keys';
 import { QueryOptions } from '../../../core/api/query-options';
-import { CalendarEvent } from '../../calendar/models/calendar-event.model';
+import { CalendarEvent, CalendarEventData } from '../../calendar/models/calendar-event.model';
 import { MonthRange } from '../models/month-range.model';
 
 export interface PaymentStatusUpdate {
@@ -54,7 +54,7 @@ export class PaymentsService {
     const params = new HttpParams().set('from', from).set('to', to);
     return lastValueFrom(
       this.http
-        .get<CalendarEvent[]>(ApiUrl.of(ApiEndpoints.Events.getAll), { params })
+        .get<CalendarEventData[]>(ApiUrl.of(ApiEndpoints.Events.getAll), { params })
         .pipe(map((events) => events.map((event) => new CalendarEvent(event))))
     );
   }

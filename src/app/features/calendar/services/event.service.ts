@@ -4,8 +4,9 @@ import { injectMutation, injectQuery, QueryClient, QueryFunctionContext } from '
 import { lastValueFrom, map } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { ApiEndpoints } from '../../../core/api/endpoints';
+import { GroupService } from '../../../core/services/group.service';
 import { ParticipantService } from '../../../core/services/participant.service';
-import { CalendarEvent } from '../models/calendar-event.model';
+import { CalendarEvent, CalendarEventData } from '../models/calendar-event.model';
 import { DeleteEventRequest } from '../models/requests/delete-event.request';
 import { UpdateEventRequest } from '../models/requests/update-event.request';
 import { DateService } from './date.service';
@@ -16,8 +17,10 @@ export class EventService {
   private readonly http = inject(HttpClient);
   private readonly dateService = inject(DateService);
   private readonly participantService = inject(ParticipantService);
+  private readonly groupService = inject(GroupService);
 
   public readonly participantsQuery = this.participantService.participantsQuery;
+  public readonly groupsQuery = this.groupService.groupsQuery;
 
   public eventsQuery = injectQuery(() => {
     const weekDays = this.dateService.currentWeekDays();
@@ -57,7 +60,7 @@ export class EventService {
 
     return lastValueFrom(
       this.http
-        .get<CalendarEvent[]>(`${environment.backendApi}${ApiEndpoints.Events.getAll}`, { params })
+        .get<CalendarEventData[]>(`${environment.backendApi}${ApiEndpoints.Events.getAll}`, { params })
         .pipe(map((events) => events.map((event) => new CalendarEvent(event))))
     );
   }

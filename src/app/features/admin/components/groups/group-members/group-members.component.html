@@ -1,0 +1,35 @@
+<section class="detail-card" aria-labelledby="group-members-title">
+  <div class="members-head">
+    <span #title id="group-members-title" class="card-section-title" tabindex="-1">
+      PARTICIPANTS
+      @if (!loading()) {
+        · {{ members().length }}
+      }
+    </span>
+    <button type="button" class="add-link" (click)="add.emit()">+ Add participant</button>
+  </div>
+  <nz-spin [nzSpinning]="loading()">
+    @for (m of members(); track m.id) {
+      <div class="detail-row">
+        <div class="member">
+          <span class="member-av" [style.background-color]="m.avatarColor">{{ m.initials }}</span>
+          <span class="member-name">{{ m.name }}</span>
+        </div>
+        <button
+          type="button"
+          class="remove-btn"
+          title="Remove from group"
+          [attr.aria-label]="'Remove ' + m.name + ' from group'"
+          [disabled]="removePending()"
+          (click)="remove.emit(m)"
+        >
+          <nz-icon nzType="close" />
+        </button>
+      </div>
+    } @empty {
+      @if (!loading()) {
+        <p class="empty-text">No participants in this group yet.</p>
+      }
+    }
+  </nz-spin>
+</section>

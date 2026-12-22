@@ -2,7 +2,7 @@
 @for (event of tile().events; track $index) {
   <div class="tile" [style]="getEventStyles(event)" (click)="updateEvent.emit(event); $event.stopPropagation()">
     <p>
-      {{ event.participant.name }}
+      {{ event.ownerName }}
     </p>
     <p class="note">
       {{ event.note }}

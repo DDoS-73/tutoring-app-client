@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { AdminPages, ParticipantTabs } from '../../shared/models/pages';
 import { AdminComponent } from './admin.component';
+import { GroupCommandsService } from './services/group-commands.service';
 import { ParticipantCommandsService } from './services/participant-commands.service';
 
 export const adminRoutes: Routes = [
@@ -38,6 +39,18 @@ export const adminRoutes: Routes = [
                   ),
               },
             ],
+          },
+        ],
+      },
+      {
+        path: AdminPages.Groups,
+        providers: [GroupCommandsService],
+        loadComponent: () => import('./components/groups/groups.component').then((c) => c.GroupsComponent),
+        children: [
+          {
+            path: ':id',
+            loadComponent: () =>
+              import('./components/groups/group-detail/group-detail.component').then((c) => c.GroupDetailComponent),
           },
         ],
       },

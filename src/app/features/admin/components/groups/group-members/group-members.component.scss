@@ -1,0 +1,44 @@
+@use "../../../../../../styles/tokens" as *;
+@use "../../../../../../styles/mixins" as mixins;
+
+:host {
+  display: block;
+}
+
+@include mixins.detail-card;
+
+.members-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.add-link {
+  @include mixins.link-button;
+  @include mixins.touch-target;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.member-av {
+  @include mixins.avatar(32px, 11px);
+}
+
+.member-name {
+  @include mixins.truncated-name(13.5px);
+}
+
+.remove-btn {
+  @include mixins.icon-button($color-error);
+  @include mixins.touch-target;
+}
+
+.empty-text {
+  @include mixins.empty-text;
+}

@@ -1,0 +1,9 @@
+@use "../../../../../styles/master-detail" as md;
+
+@include md.list-pane;
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}

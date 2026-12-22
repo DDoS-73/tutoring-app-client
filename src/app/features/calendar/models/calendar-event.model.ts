@@ -1,8 +1,25 @@
+import { Group } from '../../../shared/models/group.model';
 import { Participant } from '../../../shared/models/participant.model';
 
-export class CalendarEvent {
+export type EventParticipantRef = Pick<Participant, 'id' | 'name'>;
+
+export interface CalendarEventData {
   id?: string | number;
-  participant: Participant;
+  participant?: EventParticipantRef | null;
+  group?: Group | null;
+  startTime: Date | string;
+  endTime: Date | string;
+  recurrence: Recurrence;
+  color: string;
+  note?: string;
+  isPaid?: boolean;
+  paidAmount?: number | null;
+}
+
+export class CalendarEvent implements CalendarEventData {
+  id?: string | number;
+  participant?: EventParticipantRef | null;
+  group?: Group | null;
   startTime: Date;
   endTime: Date;
   recurrence: Recurrence;
@@ -11,9 +28,10 @@ export class CalendarEvent {
   isPaid?: boolean;
   paidAmount?: number | null;
 
-  constructor(calendarEvent: CalendarEvent) {
+  constructor(calendarEvent: CalendarEventData) {
     this.id = calendarEvent.id;
     this.participant = calendarEvent.participant;
+    this.group = calendarEvent.group;
     this.startTime = new Date(calendarEvent.startTime);
     this.endTime = new Date(calendarEvent.endTime);
     this.recurrence = new Recurrence(calendarEvent.recurrence);
@@ -21,6 +39,10 @@ export class CalendarEvent {
     this.note = calendarEvent.note;
     this.isPaid = calendarEvent.isPaid;
     this.paidAmount = calendarEvent.paidAmount;
+  }
+
+  public get ownerName(): string {
+    return this.participant?.name ?? this.group?.name ?? '';
   }
 }
 

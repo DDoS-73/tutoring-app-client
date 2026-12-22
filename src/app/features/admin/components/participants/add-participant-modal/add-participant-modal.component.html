@@ -8,8 +8,7 @@
       <h2 class="header-title">{{ isEdit ? 'Edit Participant' : 'Add Participant' }}</h2>
       <p class="header-subtitle">
         @if (form.controls.name.value) {
-          {{ form.controls.name.value }} ·
-          {{ form.controls.type.value === EventParticipantType.Student ? 'Student' : 'Group' }}
+          {{ form.controls.name.value }}
         } @else {
           {{ isEdit ? '' : 'New Participant' }}
         }

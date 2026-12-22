@@ -1,13 +1,13 @@
 import { StringUtils } from '../utils/string.utils';
 import { BasicFieldKey, ParentContact } from './basic-field.model';
-import { DEFAULT_PARTICIPANT_PRICE, EventParticipantType, Participant } from './participant.model';
+import { DEFAULT_PARTICIPANT_PRICE, Participant } from './participant.model';
 
 export class ParticipantRow implements Participant {
   id?: string | number;
   name: string;
-  type?: EventParticipantType;
   price?: number;
   isArchived: boolean;
+  groupId: string | null;
   dateOfBirth?: string | null;
   contact?: string | null;
   parentContact?: ParentContact | null;
@@ -18,23 +18,15 @@ export class ParticipantRow implements Participant {
   constructor(participant: Participant) {
     this.id = participant.id;
     this.name = participant.name;
-    this.type = participant.type;
     this.price = participant.price;
     this.isArchived = participant.isArchived ?? false;
+    this.groupId = participant.groupId ?? null;
     this.dateOfBirth = participant.dateOfBirth;
     this.contact = participant.contact;
     this.parentContact = participant.parentContact;
     this.hiddenBasicFields = participant.hiddenBasicFields;
     this.initials = StringUtils.toInitials(participant.name);
     this.avatarColor = StringUtils.avatarColor(participant.name);
-  }
-
-  public get isStudent(): boolean {
-    return this.type === EventParticipantType.Student || this.type == null;
-  }
-
-  public get isGroup(): boolean {
-    return this.type === EventParticipantType.Group;
   }
 
   public get pricePerClass(): number {

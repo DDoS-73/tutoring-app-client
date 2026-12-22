@@ -24,6 +24,7 @@ export class CreateEventModalComponent {
 
   protected isCreating = this.eventService.createEventMutation.isPending;
   protected participants = this.eventService.participantsQuery.data;
+  protected groups = this.eventService.groupsQuery.data;
 
   protected close() {
     this.closeModal.emit();
@@ -42,8 +43,8 @@ export class CreateEventModalComponent {
     }
 
     const formValue = eventForm.value;
-    const participants = this.participants() ?? [];
-    const participant = participants.find((participant) => participant.name === formValue.participant);
+    const owner = this.eventForm().ownerPayload();
+    if (!owner) return;
 
     const recurrence = new Recurrence({
       frequency: formValue.recurrence!.frequency!,
@@ -54,9 +55,7 @@ export class CreateEventModalComponent {
     const calendarEvent = new CalendarEvent({
       startTime: formValue.startTime!,
       endTime: formValue.endTime!,
-      participant: participant ?? {
-        name: formValue.participant!,
-      },
+      ...owner,
       recurrence,
       color: formValue.color!,
       note: formValue.note!,

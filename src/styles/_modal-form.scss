@@ -88,52 +88,6 @@
     }
   }
 
-  // Segmented Control / Radio-Group styling
-  .segmented-control {
-    display: flex;
-    background: $color-bg-card;
-    border: 1px solid $color-border;
-    border-radius: 12px;
-    padding: 4px;
-    gap: 4px;
-
-    button {
-      flex: 1;
-      border: 1px solid transparent;
-      background: transparent;
-      height: 38px;
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: $color-text-muted-light;
-      cursor: pointer;
-      transition:
-        background 0.15s,
-        color 0.15s,
-        border-color 0.15s;
-
-      nz-icon {
-        font-size: 14px;
-      }
-
-      &:hover:not(.active) {
-        color: $color-text-main;
-        background: rgba(214, 194, 161, 0.08);
-      }
-
-      &.active {
-        background: $color-bg-overlay-avatar;
-        border-color: $color-border-input;
-        color: $color-text-main;
-        font-weight: 700;
-      }
-    }
-  }
-
   .divider {
     border: none;
     border-top: 1px solid $color-border;

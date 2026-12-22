@@ -1,0 +1,98 @@
+<ng-template #bulkDeleteConfirmTpl>
+  <app-confirm-body entity="group" action="delete" [count]="commands.bulkCount()" />
+</ng-template>
+
+<div class="dashboard-container" [class.has-selection]="hasSelection()">
+  <div class="middle-panel">
+    <header class="pane-head">
+      <div>
+        <div class="pane-title-wrap">
+          <h2 class="pane-title">Groups</h2>
+          @if (groupsQuery.data(); as data) {
+            <span class="count-badge">{{ data.length }}</span>
+          }
+        </div>
+        @if (selection.selectMode()) {
+          <p class="selecting-subtitle">{{ selection.selectedCount() }} selected</p>
+        }
+      </div>
+      @if (selection.selectMode()) {
+        <button class="cancel-btn" type="button" (click)="selection.exit()">
+          <span>Cancel</span>
+        </button>
+      } @else {
+        <div class="header-actions">
+          <button class="select-btn" type="button" (click)="selection.enter()">
+            <span>Select</span>
+          </button>
+          <button class="add-btn" type="button" [disabled]="createMutation.isPending()" (click)="onNewGroup()">
+            <nz-icon nzType="plus" />
+            <span>New group</span>
+          </button>
+        </div>
+      }
+    </header>
+
+    <div class="search-bar-wrap">
+      <div class="search-bar">
+        <nz-icon nzType="search" class="search-icon" />
+        <input
+          type="text"
+          placeholder="Search groups"
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+        />
+        @if (searchQuery()) {
+          <button class="clear-btn" type="button" (click)="searchQuery.set('')" aria-label="Clear search">
+            <nz-icon nzType="close-circle" nzTheme="fill" />
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="scroll-area" [class.has-bulk-bar]="selection.selectMode() && selection.selectedCount() > 0">
+      @if (groupsQuery.isLoading()) {
+        <div class="spinner-wrap">
+          <nz-spin nzSimple />
+        </div>
+      } @else if (groupsQuery.isError()) {
+        <div class="error-wrap">
+          <p>Failed to load groups. Please try again.</p>
+        </div>
+      } @else if (visibleRows().length > 0) {
+        <div class="section-header">
+          <span>GROUPS · {{ visibleRows().length }}</span>
+          @if (selection.selectMode()) {
+            <button class="select-all-btn" type="button" (click)="selection.toggleAll()">
+              {{ selection.allSelected() ? 'Deselect all' : 'Select all' }}
+            </button>
+          }
+        </div>
+        <ul class="list">
+          @for (group of visibleRows(); track group.id) {
+            <li app-group-row [group]="group" [rowId]="group.id" [basePath]="groupsPath"></li>
+          }
+        </ul>
+      } @else {
+        <div class="empty-wrap">
+          <p>{{ searchQuery() ? 'No groups found.' : 'No groups yet.' }}</p>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <router-outlet (activate)="hasSelection.set(true)" (deactivate)="hasSelection.set(false)" />
+    @if (!hasSelection()) {
+      <div class="no-selection">
+        <nz-icon nzType="info-circle" nzTheme="outline" class="info-icon" />
+        <h3>No Selection</h3>
+        <p>Pick a group from the list to view its participants.</p>
+      </div>
+    }
+  </div>
+</div>
+
+@if (selection.selectMode() && selection.selectedCount() > 0) {
+  <app-bulk-action-bar [count]="selection.selectedCount()" [archiveAction]="null" (delete)="onBulkDelete()" />
+}

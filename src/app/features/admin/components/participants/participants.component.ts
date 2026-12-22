@@ -18,10 +18,11 @@ import { ParticipantService } from '../../../../core/services/participant.servic
 import { ConfirmBodyComponent } from '../../../../shared/components/confirm-body/confirm-body.component';
 import { ParticipantRow } from '../../../../shared/models/participant-row.model';
 import { AppModalService } from '../../../../shared/services/app-modal.service';
+import { AdminPaths } from '../../admin.paths';
 import { ParticipantCommandsService } from '../../services/participant-commands.service';
-import { ParticipantSelectionService } from '../../services/participant-selection.service';
+import { ListSelectionService } from '../../services/list-selection.service';
 import { AddParticipantModalComponent } from './add-participant-modal/add-participant-modal.component';
-import { BulkActionBarComponent } from './bulk-action-bar/bulk-action-bar.component';
+import { BulkActionBarComponent } from '../bulk-action-bar/bulk-action-bar.component';
 import { ParticipantRowComponent } from './participant-row/participant-row.component';
 
 @Component({
@@ -29,7 +30,7 @@ import { ParticipantRowComponent } from './participant-row/participant-row.compo
   templateUrl: './participants.component.html',
   styleUrl: './participants.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [ParticipantSelectionService],
+  providers: [ListSelectionService],
   imports: [
     NzIconModule,
     NzModalModule,
@@ -54,8 +55,9 @@ export class ParticipantsComponent {
   private readonly bulkDeleteConfirmTpl = viewChild.required<TemplateRef<void>>('bulkDeleteConfirmTpl');
 
   protected readonly commands = inject(ParticipantCommandsService);
-  protected readonly selection = inject(ParticipantSelectionService);
+  protected readonly selection = inject(ListSelectionService);
 
+  protected readonly participantsPath = AdminPaths.participants;
   protected readonly activeQuery = this.participantService.participantsQuery;
   protected readonly archivedQuery = this.participantService.archivedParticipantsQuery;
   protected readonly archiveMutation = this.participantService.archiveMutation;
@@ -67,25 +69,18 @@ export class ParticipantsComponent {
   protected readonly hasSelection = signal(false);
   protected readonly selectedTabIndex = signal(0);
 
-  private readonly filteredActiveRows = computed(() =>
+  protected readonly activeRows = computed(() =>
     ParticipantRow.filterByName(this.participantService.activeRows(), this.searchQuery())
   );
 
-  private readonly filteredArchivedRows = computed(() =>
+  protected readonly archivedRows = computed(() =>
     ParticipantRow.filterByName(this.participantService.archivedRows(), this.searchQuery())
   );
-
-  protected readonly activeStudents = computed(() => this.filteredActiveRows().filter((row) => row.isStudent));
-  protected readonly activeGroups = computed(() => this.filteredActiveRows().filter((row) => row.isGroup));
-  protected readonly archivedStudents = computed(() => this.filteredArchivedRows().filter((row) => row.isStudent));
-  protected readonly archivedGroups = computed(() => this.filteredArchivedRows().filter((row) => row.isGroup));
 
   protected readonly isArchivedTab = computed(() => this.selectedTabIndex() === 1);
 
   private readonly visibleRows = computed<ParticipantRow[]>(() =>
-    this.isArchivedTab()
-      ? [...this.archivedStudents(), ...this.archivedGroups()]
-      : [...this.activeStudents(), ...this.activeGroups()]
+    this.isArchivedTab() ? this.archivedRows() : this.activeRows()
   );
 
   private readonly selectedRows = computed<ParticipantRow[]>(() => {

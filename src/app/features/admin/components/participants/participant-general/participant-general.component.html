@@ -7,16 +7,10 @@
         <span class="row-label">Full name</span>
         <span class="row-value">{{ p.name }}</span>
       </div>
-      <div class="detail-row">
-        <span class="row-label">Type</span>
-        <span class="row-value">{{ p.type === EventParticipantType.Group ? 'Group' : 'Student' }}</span>
-      </div>
     </div>
 
-    @if (p.isStudent) {
-      <app-participant-additional-info [participant]="p" />
-      <app-participant-custom-fields [participant]="p" />
-    }
+    <app-participant-additional-info [participant]="p" />
+    <app-participant-custom-fields [participant]="p" />
 
     <!-- Info/Payments Notice Card -->
     <div class="info-card">

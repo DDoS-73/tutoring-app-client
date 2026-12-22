@@ -9,7 +9,7 @@
     <div class="header-info">
       <h2 class="header-title">Редагування події</h2>
       <p class="header-subtitle">
-        {{ event().participant.name }}
+        {{ event().ownerName }}
       </p>
     </div>
     <button
@@ -25,7 +25,7 @@
 
   <!-- Body -->
   <div class="modal-body">
-    <app-event-form [event]="event()" [participants]="participants() ?? []"></app-event-form>
+    <app-event-form [event]="event()" [students]="participants() ?? []" [groups]="groups() ?? []"></app-event-form>
   </div>
 
   <!-- Footer -->

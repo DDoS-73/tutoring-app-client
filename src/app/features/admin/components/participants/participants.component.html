@@ -110,13 +110,15 @@
             </div>
           } @else {
             <!-- STUDENTS Section -->
-            @if (activeStudents().length > 0) {
-              <div class="section-header">STUDENTS · {{ activeStudents().length }}</div>
+            @if (activeRows().length > 0) {
+              <div class="section-header">STUDENTS · {{ activeRows().length }}</div>
               <ul class="list">
-                @for (participant of activeStudents(); track participant.id) {
+                @for (participant of activeRows(); track participant.id) {
                   <li
                     app-participant-row
                     [participant]="participant"
+                    [rowId]="participant.id"
+                    [basePath]="participantsPath"
                     [archivePending]="archiveMutation.isPending()"
                     [deletePending]="deleteMutation.isPending()"
                     (archive)="onArchive(participant)"
@@ -126,25 +128,7 @@
               </ul>
             }
 
-            <!-- GROUPS Section -->
-            @if (activeGroups().length > 0) {
-              <div class="section-header">GROUPS · {{ activeGroups().length }}</div>
-              <ul class="list">
-                @for (participant of activeGroups(); track participant.id) {
-                  <li
-                    app-participant-row
-                    [participant]="participant"
-                    [group]="true"
-                    [archivePending]="archiveMutation.isPending()"
-                    [deletePending]="deleteMutation.isPending()"
-                    (archive)="onArchive(participant)"
-                    (delete)="onDelete(participant)"
-                  ></li>
-                }
-              </ul>
-            }
-
-            @if (activeStudents().length === 0 && activeGroups().length === 0) {
+            @if (activeRows().length === 0) {
               <div class="empty-wrap">
                 <p>No participants found.</p>
               </div>
@@ -166,13 +150,15 @@
             </div>
           } @else {
             <!-- STUDENTS Section -->
-            @if (archivedStudents().length > 0) {
-              <div class="section-header">STUDENTS · {{ archivedStudents().length }}</div>
+            @if (archivedRows().length > 0) {
+              <div class="section-header">STUDENTS · {{ archivedRows().length }}</div>
               <ul class="list">
-                @for (participant of archivedStudents(); track participant.id) {
+                @for (participant of archivedRows(); track participant.id) {
                   <li
                     app-participant-row
                     [participant]="participant"
+                    [rowId]="participant.id"
+                    [basePath]="participantsPath"
                     [archived]="true"
                     [unarchivePending]="unarchiveMutation.isPending()"
                     [deletePending]="deleteMutation.isPending()"
@@ -183,26 +169,7 @@
               </ul>
             }
 
-            <!-- GROUPS Section -->
-            @if (archivedGroups().length > 0) {
-              <div class="section-header">GROUPS · {{ archivedGroups().length }}</div>
-              <ul class="list">
-                @for (participant of archivedGroups(); track participant.id) {
-                  <li
-                    app-participant-row
-                    [participant]="participant"
-                    [archived]="true"
-                    [group]="true"
-                    [unarchivePending]="unarchiveMutation.isPending()"
-                    [deletePending]="deleteMutation.isPending()"
-                    (unarchive)="onUnarchive(participant)"
-                    (delete)="onDelete(participant)"
-                  ></li>
-                }
-              </ul>
-            }
-
-            @if (archivedStudents().length === 0 && archivedGroups().length === 0) {
+            @if (archivedRows().length === 0) {
               <div class="empty-wrap">
                 <p>Archive is empty.</p>
               </div>
@@ -229,7 +196,7 @@
 @if (selection.selectMode() && selection.selectedCount() > 0) {
   <app-bulk-action-bar
     [count]="selection.selectedCount()"
-    [archived]="isArchivedTab()"
+    [archiveAction]="isArchivedTab() ? 'unarchive' : 'archive'"
     (archive)="onBulkArchive()"
     (unarchive)="onBulkUnarchive()"
     (delete)="onBulkDelete()"

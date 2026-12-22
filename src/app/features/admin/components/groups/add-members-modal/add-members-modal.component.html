@@ -1,0 +1,74 @@
+<div class="modal-wrapper">
+  <header class="modal-header">
+    <div class="avatar-wrap">
+      <span class="avatar"><nz-icon nzType="team" nzTheme="outline" /></span>
+    </div>
+    <div class="header-info">
+      <h2 class="header-title">Add participants</h2>
+      <p class="header-subtitle">{{ group.name }}</p>
+    </div>
+    <button class="close-btn" type="button" (click)="onClose()" aria-label="Close" [disabled]="isPending()">
+      <nz-icon nzType="close" nzTheme="outline" />
+    </button>
+  </header>
+
+  <div class="modal-body">
+    <div class="input-wrap">
+      <input
+        type="text"
+        placeholder="Search participants"
+        autocomplete="off"
+        aria-label="Search participants"
+        [ngModel]="query()"
+        (ngModelChange)="query.set($event)"
+      />
+    </div>
+
+    <p class="status" aria-live="polite">
+      @if (!loading() && !hasCandidates()) {
+        All active students are already in a group.
+      } @else if (!loading() && visible().length === 0) {
+        No students match your search.
+      }
+    </p>
+
+    @if (loading()) {
+      <div class="loading-wrap"><nz-spin nzSimple /></div>
+    }
+
+    <div class="pick-list">
+      @for (row of visible(); track row.id) {
+        <label class="pick-row">
+          <span class="checkbox-container">
+            <input
+              type="checkbox"
+              [checked]="selection.isSelected(row.id)"
+              [disabled]="isPending()"
+              (change)="selection.toggle(row.id)"
+            />
+            <span class="checkmark"></span>
+          </span>
+          <span class="pick-av" [style.background-color]="row.avatarColor">{{ row.initials }}</span>
+          <span class="pick-name">{{ row.name }}</span>
+        </label>
+      }
+    </div>
+  </div>
+
+  <footer class="modal-footer">
+    <div class="footer-right">
+      <button class="cancel-btn" type="button" (click)="onClose()" [disabled]="isPending()">Cancel</button>
+      <button
+        class="save-btn"
+        type="button"
+        (click)="onSave()"
+        [disabled]="isPending() || selection.selectedCount() === 0"
+      >
+        @if (isPending()) {
+          <nz-icon nzType="loading" style="margin-right: 8px" />
+        }
+        <span>Add ({{ selection.selectedCount() }})</span>
+      </button>
+    </div>
+  </footer>
+</div>

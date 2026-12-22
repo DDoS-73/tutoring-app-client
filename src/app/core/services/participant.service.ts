@@ -56,6 +56,7 @@ export class ParticipantService {
 
   public readonly archiveMutation = injectMutation(() => ({
     mutationFn: (id: string | number) => this.api.archive(id),
+    onError: () => this.queryClient.invalidateQueries({ queryKey: QueryKeys.participants.all() }),
     onSuccess: () => {
       this.queryClient.invalidateQueries({ queryKey: QueryKeys.participants.all() });
       this.queryClient.invalidateQueries({ queryKey: QueryKeys.events.all() });
@@ -64,6 +65,7 @@ export class ParticipantService {
 
   public readonly unarchiveMutation = injectMutation(() => ({
     mutationFn: (id: string | number) => this.api.unarchive(id),
+    onError: () => this.queryClient.invalidateQueries({ queryKey: QueryKeys.participants.all() }),
     onSuccess: () => {
       this.queryClient.invalidateQueries({ queryKey: QueryKeys.participants.all() });
     },
@@ -71,6 +73,7 @@ export class ParticipantService {
 
   public readonly deleteMutation = injectMutation(() => ({
     mutationFn: (id: string | number) => this.api.delete(id),
+    onError: () => this.queryClient.invalidateQueries({ queryKey: QueryKeys.participants.all() }),
     onSuccess: () => {
       this.queryClient.invalidateQueries({ queryKey: QueryKeys.participants.all() });
       this.queryClient.invalidateQueries({ queryKey: QueryKeys.events.all() });
@@ -79,6 +82,7 @@ export class ParticipantService {
 
   public readonly bulkArchiveMutation = injectMutation(() => ({
     mutationFn: (ids: (string | number)[]) => this.api.archiveMany(ids),
+    onError: () => this.queryClient.invalidateQueries({ queryKey: QueryKeys.participants.all() }),
     onSuccess: () => {
       this.queryClient.invalidateQueries({ queryKey: QueryKeys.participants.all() });
       this.queryClient.invalidateQueries({ queryKey: QueryKeys.events.all() });
@@ -87,6 +91,7 @@ export class ParticipantService {
 
   public readonly bulkUnarchiveMutation = injectMutation(() => ({
     mutationFn: (ids: (string | number)[]) => this.api.unarchiveMany(ids),
+    onError: () => this.queryClient.invalidateQueries({ queryKey: QueryKeys.participants.all() }),
     onSuccess: () => {
       this.queryClient.invalidateQueries({ queryKey: QueryKeys.participants.all() });
     },
@@ -94,6 +99,7 @@ export class ParticipantService {
 
   public readonly bulkDeleteMutation = injectMutation(() => ({
     mutationFn: (ids: (string | number)[]) => this.api.deleteMany(ids),
+    onError: () => this.queryClient.invalidateQueries({ queryKey: QueryKeys.participants.all() }),
     onSuccess: () => {
       this.queryClient.invalidateQueries({ queryKey: QueryKeys.participants.all() });
       this.queryClient.invalidateQueries({ queryKey: QueryKeys.events.all() });

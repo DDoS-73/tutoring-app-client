@@ -1,0 +1,14 @@
+@if (row.selectMode()) {
+  <label class="checkbox-container" (click)="$event.stopPropagation()">
+    <input type="checkbox" [checked]="row.checked()" (change)="row.toggle()" />
+    <span class="checkmark"></span>
+  </label>
+} @else {
+  <a class="row-link" [routerLink]="[group().id]" [attr.aria-label]="group().name"></a>
+}
+
+<span class="av av--group">
+  <nz-icon nzType="team" nzTheme="outline" />
+</span>
+
+<span class="pname">{{ group().name }}</span>

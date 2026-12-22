@@ -3,6 +3,7 @@ export class ApiEndpoints {
   private static readonly USER = '/user';
   private static readonly EVENTS = '/events';
   private static readonly PARTICIPANTS = '/participants';
+  private static readonly GROUPS = '/groups';
   private static readonly CUSTOM_FIELDS = '/custom-participant-fields';
 
   static readonly User = {
@@ -35,6 +36,15 @@ export class ApiEndpoints {
     bulkUnarchive: `${this.PARTICIPANTS}/unarchive`,
     bulkDelete: `${this.PARTICIPANTS}/delete`,
     customFieldValues: (id: string | number) => `${this.PARTICIPANTS}/${id}/custom-field-values`,
+  } as const;
+
+  static readonly Groups = {
+    getAll: `${this.GROUPS}`,
+    create: `${this.GROUPS}`,
+    update: (id: string) => `${this.GROUPS}/${id}`,
+    bulkDelete: `${this.GROUPS}/delete`,
+    members: (id: string) => `${this.GROUPS}/${id}/members`,
+    member: (id: string, participantId: string | number) => `${this.GROUPS}/${id}/members/${participantId}`,
   } as const;
 
   static readonly CustomFields = {

@@ -26,35 +26,9 @@
     }
   </div>
 
-  <div class="form-field">
-    <label class="field-label">Type</label>
-    <div class="segmented-control">
-      <button
-        type="button"
-        [class.active]="form().controls.type.value === EventParticipantType.Student"
-        (click)="setType(EventParticipantType.Student)"
-        [disabled]="isPending()"
-      >
-        <nz-icon nzType="user" nzTheme="outline" />
-        <span>Student</span>
-      </button>
-      <button
-        type="button"
-        [class.active]="form().controls.type.value === EventParticipantType.Group"
-        (click)="setType(EventParticipantType.Group)"
-        [disabled]="isPending()"
-      >
-        <nz-icon nzType="team" nzTheme="outline" />
-        <span>Group</span>
-      </button>
-    </div>
-  </div>
-
-  @if (isStudent()) {
-    <hr class="divider" />
-    <app-additional-info-form [group]="form().controls.additionalInfo" [isPending]="isPending()" />
-    <ng-content />
-  }
+  <hr class="divider" />
+  <app-additional-info-form [group]="form().controls.additionalInfo" [isPending]="isPending()" />
+  <ng-content />
 
   <hr class="divider" />
 

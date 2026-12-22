@@ -1,0 +1,11 @@
+@use "../../../../../../styles/master-detail" as md;
+
+@include md.list-row;
+
+:host {
+  grid-template-columns: 40px 1fr;
+
+  &.is-selecting {
+    grid-template-columns: 24px 40px 1fr;
+  }
+}

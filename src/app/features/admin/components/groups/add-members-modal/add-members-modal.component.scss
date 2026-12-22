@@ -1,0 +1,50 @@
+@use "../../../../../../styles/mixins" as mixins;
+
+:host {
+  display: block;
+}
+
+.status {
+  @include mixins.empty-text;
+  min-height: 0;
+}
+
+.pick-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  overflow-y: auto;
+  @include mixins.thin-scrollbar;
+}
+
+.pick-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 4px;
+  cursor: pointer;
+  border-radius: 8px;
+
+  &:hover {
+    background: rgba(214, 194, 161, 0.08);
+  }
+}
+
+.checkbox-container {
+  @include mixins.checkbox;
+  flex-shrink: 0;
+}
+
+.pick-av {
+  @include mixins.avatar(32px, 11px);
+}
+
+.pick-name {
+  @include mixins.truncated-name(13.5px);
+}
+
+.loading-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+}

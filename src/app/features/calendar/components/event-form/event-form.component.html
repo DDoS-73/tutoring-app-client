@@ -2,16 +2,33 @@
   <form [formGroup]="eventForm">
     <!-- Participant -->
     <div class="form-field">
-      <label class="field-label">Учень <span class="required">*</span></label>
+      <label class="field-label">Учень або група <span class="required">*</span></label>
       <div
         class="input-wrap"
         [class.error]="eventForm.get('participant')?.invalid && eventForm.get('participant')?.touched"
       >
-        <input [nzAutocomplete]="auto" formControlName="participant" placeholder="Оберіть учня" />
+        <input [nzAutocomplete]="auto" formControlName="participant" placeholder="Оберіть учня або групу" />
       </div>
-      <nz-autocomplete [nzDataSource]="filteredOptions()" nzBackfill #auto></nz-autocomplete>
+      <nz-autocomplete [compareWith]="compareOwners" nzBackfill #auto>
+        @if (studentOptions().length) {
+          <nz-auto-optgroup nzLabel="Учні">
+            @for (o of studentOptions(); track o.key) {
+              <nz-auto-option [nzValue]="o" [nzLabel]="o.name">{{ o.name }}</nz-auto-option>
+            }
+          </nz-auto-optgroup>
+        }
+        @if (groupOptions().length) {
+          <nz-auto-optgroup nzLabel="Групи">
+            @for (o of groupOptions(); track o.key) {
+              <nz-auto-option [nzValue]="o" [nzLabel]="o.name">{{ o.name }}</nz-auto-option>
+            }
+          </nz-auto-optgroup>
+        }
+      </nz-autocomplete>
       @if (eventForm.get('participant')?.invalid && eventForm.get('participant')?.touched) {
-        <div class="error-msg">Учень є обов'язковим.</div>
+        <div class="error-msg">
+          {{ participantControl.errors?.['required'] ? 'Оберіть учня або групу.' : 'Оберіть групу зі списку.' }}
+        </div>
       }
     </div>
 

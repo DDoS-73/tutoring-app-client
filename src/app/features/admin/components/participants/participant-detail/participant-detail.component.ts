@@ -7,7 +7,6 @@ import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
 import { ConfirmBodyComponent } from '../../../../../shared/components/confirm-body/confirm-body.component';
 import { ParticipantRow } from '../../../../../shared/models/participant-row.model';
-import { EventParticipantType } from '../../../../../shared/models/participant.model';
 import { AppModalService } from '../../../../../shared/services/app-modal.service';
 import { AdminPaths } from '../../../admin.paths';
 import { ParticipantModalResult, ParticipantModalResults } from '../../../models/participant-modal.model';
@@ -43,7 +42,6 @@ export class ParticipantDetailComponent {
 
   protected readonly commands = inject(ParticipantCommandsService);
 
-  protected readonly EventParticipantType = EventParticipantType;
   protected readonly participantsPath = AdminPaths.participants;
 
   protected readonly isResolving = this.participantDetail.isResolving;

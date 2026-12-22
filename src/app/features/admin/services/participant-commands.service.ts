@@ -29,16 +29,13 @@ export class ParticipantCommandsService {
       okText: 'Archive',
       iconType: 'container',
       onOk: () =>
-        new Promise((resolve, reject) => {
+        new Promise((resolve) => {
           this.participantService.archiveMutation.mutate(id, {
             onSuccess: () => {
               this.leaveIfActive(id);
               resolve(true);
             },
-            onError: () => {
-              this.notification.error('Error', 'Failed to archive participant. Please try again.');
-              reject();
-            },
+            onError: () => resolve(true),
           });
         }),
     });
@@ -49,7 +46,6 @@ export class ParticipantCommandsService {
     if (id == null) return;
     this.participantService.unarchiveMutation.mutate(id, {
       onSuccess: () => this.leaveIfActive(id),
-      onError: () => this.notification.error('Error', 'Failed to restore participant. Please try again.'),
     });
   }
 
@@ -63,7 +59,7 @@ export class ParticipantCommandsService {
       okText: 'Delete',
       iconType: 'delete',
       onOk: () =>
-        new Promise((resolve, reject) => {
+        new Promise((resolve) => {
           this.participantService.deleteMutation.mutate(id, {
             onSuccess: () => {
               if (navigation === 'always') {
@@ -73,10 +69,7 @@ export class ParticipantCommandsService {
               }
               resolve(true);
             },
-            onError: () => {
-              this.notification.error('Error', 'Failed to delete participant. Please try again.');
-              reject();
-            },
+            onError: () => resolve(true),
           });
         }),
     });
@@ -92,7 +85,7 @@ export class ParticipantCommandsService {
       okText: 'Archive',
       iconType: 'container',
       onOk: () =>
-        new Promise((resolve, reject) => {
+        new Promise((resolve) => {
           this.participantService.bulkArchiveMutation.mutate(ids, {
             onSuccess: () => {
               this.notification.success(
@@ -103,10 +96,7 @@ export class ParticipantCommandsService {
               onSuccess?.();
               resolve(true);
             },
-            onError: () => {
-              this.notification.error('Error', 'Failed to archive participants. Please try again.');
-              reject();
-            },
+            onError: () => resolve(true),
           });
         }),
     });
@@ -122,7 +112,7 @@ export class ParticipantCommandsService {
       okText: 'Unarchive',
       iconType: 'container',
       onOk: () =>
-        new Promise((resolve, reject) => {
+        new Promise((resolve) => {
           this.participantService.bulkUnarchiveMutation.mutate(ids, {
             onSuccess: () => {
               this.notification.success(
@@ -133,10 +123,7 @@ export class ParticipantCommandsService {
               onSuccess?.();
               resolve(true);
             },
-            onError: () => {
-              this.notification.error('Error', 'Failed to restore participants. Please try again.');
-              reject();
-            },
+            onError: () => resolve(true),
           });
         }),
     });
@@ -152,7 +139,7 @@ export class ParticipantCommandsService {
       okText: 'Delete',
       iconType: 'delete',
       onOk: () =>
-        new Promise((resolve, reject) => {
+        new Promise((resolve) => {
           this.participantService.bulkDeleteMutation.mutate(ids, {
             onSuccess: () => {
               this.notification.success(
@@ -163,10 +150,7 @@ export class ParticipantCommandsService {
               onSuccess?.();
               resolve(true);
             },
-            onError: () => {
-              this.notification.error('Error', 'Failed to delete participants. Please try again.');
-              reject();
-            },
+            onError: () => resolve(true),
           });
         }),
     });

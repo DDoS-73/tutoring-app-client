@@ -43,6 +43,7 @@ export class CustomFieldService {
   public readonly deleteMutation = injectMutation(() => ({
     mutationFn: (id: string) => this.api.delete(id),
     onSuccess: () => this.invalidateAll(),
+    onError: () => this.invalidateAll(),
   }));
 
   public readonly saveValuesMutation = injectMutation(() => ({

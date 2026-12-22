@@ -72,7 +72,13 @@ export class CustomFieldApi {
 
   public saveValues(participantId: string | number, dto: SaveCustomFieldValuesDto): Promise<void> {
     return lastValueFrom(
-      this.http.put<void>(ApiUrl.of(ApiEndpoints.Participants.customFieldValues(participantId)), dto)
+      this.http.put<void>(ApiUrl.of(ApiEndpoints.Participants.customFieldValues(participantId)), dto, {
+        context: ErrorContext.silence(
+          HttpStatusCode.BadRequest,
+          HttpStatusCode.NotFound,
+          HttpStatusCode.InternalServerError
+        ),
+      })
     );
   }
 }

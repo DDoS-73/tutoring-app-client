@@ -12,6 +12,7 @@ export enum AuthPages {
 
 export enum AdminPages {
   Participants = 'participants',
+  Groups = 'groups',
 }
 
 export enum ParticipantTabs {

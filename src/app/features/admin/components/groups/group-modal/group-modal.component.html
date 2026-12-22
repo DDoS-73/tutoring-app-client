@@ -1,0 +1,45 @@
+<div class="modal-wrapper">
+  <header class="modal-header">
+    <div class="avatar-wrap">
+      <span class="avatar"><nz-icon nzType="team" nzTheme="outline" /></span>
+    </div>
+    <div class="header-info">
+      <h2 class="header-title">{{ isEdit ? 'Edit Group' : 'New Group' }}</h2>
+      <p class="header-subtitle">{{ form.controls.name.value }}</p>
+    </div>
+    <button class="close-btn" type="button" (click)="onClose()" aria-label="Close" [disabled]="isPending()">
+      <nz-icon nzType="close" nzTheme="outline" />
+    </button>
+  </header>
+
+  <form [formGroup]="form" (ngSubmit)="onSave()" class="modal-body">
+    <div class="form-field">
+      <label class="field-label" for="groupName"> Group name <span class="required">*</span> </label>
+      <div class="input-wrap" [class.error]="nameError()">
+        <input
+          id="groupName"
+          type="text"
+          formControlName="name"
+          placeholder="e.g. Group A"
+          autocomplete="off"
+          [readonly]="isPending()"
+        />
+      </div>
+      @if (nameError(); as message) {
+        <div class="error-msg">{{ message }}</div>
+      }
+    </div>
+  </form>
+
+  <footer class="modal-footer">
+    <div class="footer-right">
+      <button class="cancel-btn" type="button" (click)="onClose()" [disabled]="isPending()">Cancel</button>
+      <button class="save-btn" type="button" (click)="onSave()" [disabled]="isPending() || isInvalid()">
+        @if (isPending()) {
+          <nz-icon nzType="loading" style="margin-right: 8px" />
+        }
+        <span>{{ isEdit ? 'Save' : 'Create' }}</span>
+      </button>
+    </div>
+  </footer>
+</div>

@@ -3,11 +3,11 @@ import {
   Component,
   computed,
   DestroyRef,
+  effect,
   inject,
   input,
   OnInit,
   signal,
-  Signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -17,10 +17,12 @@ import { NzNotificationService } from 'ng-zorro-antd/notification';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { TimePickerComponent } from '../../../../shared/components/time-picker/time-picker.component';
+import { Group } from '../../../../shared/models/group.model';
 import { Participant } from '../../../../shared/models/participant.model';
 import { RECURRENCE_OPTIONS } from '../../const/recurrence.options';
 import { TILE_COLORS_OPTIONS } from '../../const/tile-colors.options';
 import { CalendarEvent, RecurrenceFrequency } from '../../models/calendar-event.model';
+import { EventOwnerKind, EventOwnerOption, EventOwnerPayload } from '../../models/event-owner.model';
 import { CalendarConfig } from '../../models/calendar.config';
 import { EventFormControls, RecurrenceControls } from '../../models/event-form.model';
 import { EventFormValidators } from '../../validators/event-form.validators';
@@ -42,14 +44,15 @@ import { EventFormValidators } from '../../validators/event-form.validators';
 })
 export class EventFormComponent implements OnInit {
   public event = input.required<Partial<CalendarEvent>>();
-  public participants = input.required<Participant[]>();
+  public students = input.required<Participant[]>();
+  public groups = input.required<Group[]>();
 
   private readonly notificationService = inject(NzNotificationService);
   private readonly destroyRef = inject(DestroyRef);
 
   public eventForm: FormGroup<EventFormControls> = new FormGroup(
     {
-      participant: new FormControl<string | null>(null, [Validators.required]),
+      participant: new FormControl<EventOwnerOption | string | null>(null, [Validators.required]),
       startTime: new FormControl<Date | null>(null, [Validators.required]),
       endTime: new FormControl<Date | null>(null, [Validators.required]),
       recurrence: new FormGroup<RecurrenceControls>({
@@ -64,14 +67,35 @@ export class EventFormComponent implements OnInit {
   );
 
   protected participantsInputValue = signal('');
-  protected options: Signal<string[]> = computed(() => {
-    return this.participants().map((participant) => participant.name);
-  });
-  protected filteredOptions: Signal<string[]> = computed(() => {
-    const inputValue = this.participantsInputValue();
-    const options = this.options();
-    return options.filter((option) => option.toLowerCase().includes(inputValue.toLowerCase()));
-  });
+  protected readonly compareOwners = EventOwnerOption.same;
+
+  protected readonly lockedKind = computed(() =>
+    this.event().id != null ? (EventOwnerOption.ofEvent(this.event())?.kind ?? null) : null
+  );
+
+  private readonly allowedStudents = computed(() =>
+    this.lockedKind() === EventOwnerKind.Group ? [] : EventOwnerOption.students(this.students())
+  );
+
+  private readonly allowedGroups = computed(() =>
+    this.lockedKind() === EventOwnerKind.Student ? [] : EventOwnerOption.groups(this.groups())
+  );
+
+  private readonly allOptions = computed(() => [...this.allowedStudents(), ...this.allowedGroups()]);
+
+  protected readonly studentOptions = computed(() => this.filterByInput(this.allowedStudents()));
+  protected readonly groupOptions = computed(() => this.filterByInput(this.allowedGroups()));
+
+  constructor() {
+    effect(() => {
+      this.allOptions();
+      this.participantControl.updateValueAndValidity({ emitEvent: false });
+    });
+  }
+
+  public ownerPayload(): EventOwnerPayload | null {
+    return EventOwnerOption.toPayload(this.participantControl.value, this.allOptions(), this.lockedKind());
+  }
 
   protected readonly CalendarConfig = CalendarConfig;
   protected readonly RECURRENCE_OPTIONS = RECURRENCE_OPTIONS;
@@ -92,10 +116,14 @@ export class EventFormComponent implements OnInit {
   ngOnInit(): void {
     const event = this.event();
 
-    this.participantsInputValue.set(event.participant?.name ?? '');
+    const owner = EventOwnerOption.ofEvent(event);
+    this.participantsInputValue.set(owner?.name ?? '');
+    this.participantControl.addValidators(
+      EventFormValidators.ownerResolvable(() => this.allOptions(), this.lockedKind())
+    );
 
     this.eventForm.patchValue({
-      participant: event.participant?.name,
+      participant: owner,
       startTime: event.startTime,
       endTime: event.endTime,
       recurrence: {
@@ -107,7 +135,7 @@ export class EventFormComponent implements OnInit {
 
     this.participantControl.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((value) => this.participantsInputValue.set(value ?? ''));
+      .subscribe((value) => this.participantsInputValue.set(typeof value === 'string' ? value : (value?.name ?? '')));
 
     this.startTimeControl.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((startTime) => {
       if (!startTime) return;
@@ -116,6 +144,11 @@ export class EventFormComponent implements OnInit {
       this.endTimeControl.setValue(endTime);
       this.notificationService.info('Увага', 'Час закінчення встановлено на 50 хвилин після початку');
     });
+  }
+
+  private filterByInput(options: EventOwnerOption[]): EventOwnerOption[] {
+    const query = this.participantsInputValue().toLowerCase();
+    return options.filter((o) => o.name.toLowerCase().includes(query));
   }
 
   protected onDateChange(date: Date): void {

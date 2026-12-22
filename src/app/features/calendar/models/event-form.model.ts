@@ -1,5 +1,6 @@
 import { FormControl, FormGroup } from '@angular/forms';
 import { RecurrenceFrequency } from './calendar-event.model';
+import { EventOwnerOption } from './event-owner.model';
 
 export interface RecurrenceControls {
   frequency: FormControl<RecurrenceFrequency | null>;
@@ -8,7 +9,7 @@ export interface RecurrenceControls {
 }
 
 export interface EventFormControls {
-  participant: FormControl<string | null>;
+  participant: FormControl<EventOwnerOption | string | null>;
   startTime: FormControl<Date | null>;
   endTime: FormControl<Date | null>;
   recurrence: FormGroup<RecurrenceControls>;

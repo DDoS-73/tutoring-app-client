@@ -1,25 +1,19 @@
-@if (selection.selectMode()) {
-  <label class="checkbox-container" (click)="onCheckboxLabelClick($event)">
-    <input type="checkbox" [checked]="checked()" (change)="selection.toggle(participant().id)" />
+@if (row.selectMode()) {
+  <label class="checkbox-container" (click)="$event.stopPropagation()">
+    <input type="checkbox" [checked]="row.checked()" (change)="row.toggle()" />
     <span class="checkmark"></span>
   </label>
 } @else {
   <a class="row-link" [routerLink]="[participant().id]" [attr.aria-label]="participant().name"></a>
 }
 
-@if (group()) {
-  <span class="av av--group">
-    <nz-icon nzType="team" nzTheme="outline" />
-  </span>
-} @else {
-  <span class="av" [style.background-color]="participant().avatarColor">
-    {{ participant().initials }}
-  </span>
-}
+<span class="av" [style.background-color]="participant().avatarColor">
+  {{ participant().initials }}
+</span>
 
 <span class="pname">{{ participant().name }}</span>
 
-@if (!selection.selectMode()) {
+@if (!row.selectMode()) {
   <div class="row-actions">
     @if (archived()) {
       <button

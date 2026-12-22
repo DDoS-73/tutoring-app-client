@@ -7,8 +7,12 @@
     (click)="navigated.emit()"
     title="Participants"
   >
-    <nz-icon nzType="team" />
+    <nz-icon nzType="idcard" />
     <span class="label">Participants</span>
+  </a>
+  <a class="nav-item" [routerLink]="groupsPath" routerLinkActive="active" (click)="navigated.emit()" title="Groups">
+    <nz-icon nzType="team" />
+    <span class="label">Groups</span>
   </a>
   <span class="nav-item disabled" title="Event Settings (Soon)">
     <span class="nav-item-icon-wrap">

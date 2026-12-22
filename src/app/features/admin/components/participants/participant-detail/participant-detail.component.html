@@ -15,21 +15,14 @@
       </button>
 
       <div class="detail-body">
-        <div class="student-header">
-          <div class="student-header-left">
-            @if (p.type === EventParticipantType.Group) {
-              <span class="avatar-large av--group">
-                <nz-icon nzType="team" />
-              </span>
-            } @else {
-              <span class="avatar-large" [style.background-color]="p.avatarColor">
-                {{ p.initials }}
-              </span>
-            }
-            <div class="student-header-meta">
-              <h2 class="student-name">{{ p.name }}</h2>
+        <div class="detail-header">
+          <div class="detail-header-left">
+            <span class="avatar-large" [style.background-color]="p.avatarColor">
+              {{ p.initials }}
+            </span>
+            <div class="detail-header-meta">
+              <h2 class="detail-name">{{ p.name }}</h2>
               <div class="meta-row">
-                <span class="role-badge">{{ p.type === EventParticipantType.Group ? 'Group' : 'Student' }}</span>
                 <span class="student-rate">₴{{ p.pricePerClass }} / class</span>
               </div>
             </div>

@@ -8,7 +8,7 @@ export class CustomFieldOwner {
   ) {}
 
   public static of(row: ParticipantRow | null): CustomFieldOwner | null {
-    return row?.isStudent && row.id != null ? new CustomFieldOwner(row.id, row.name) : null;
+    return row?.id != null ? new CustomFieldOwner(row.id, row.name) : null;
   }
 }
 

@@ -1,0 +1,58 @@
+<ng-template #deleteConfirmTpl>
+  <app-confirm-body entity="group" action="delete" [name]="commands.deletingName()" />
+</ng-template>
+
+@if (isResolving()) {
+  <div class="spinner-wrap">
+    <nz-spin nzSimple />
+  </div>
+} @else {
+  @if (group(); as g) {
+    <div class="detail-shell">
+      <button class="back-link" type="button" [routerLink]="groupsPath">
+        <nz-icon nzType="left" />
+        <span>Back to list</span>
+      </button>
+
+      <div class="detail-body">
+        <div class="detail-header">
+          <div class="detail-header-left">
+            <span class="avatar-large av--group">
+              <nz-icon nzType="team" />
+            </span>
+            <div class="detail-header-meta">
+              <h2 class="detail-name">{{ g.name }}</h2>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button class="detail-action-btn" type="button" [attr.aria-label]="'Edit ' + g.name" (click)="onEdit(g)">
+              <nz-icon nzType="edit" />
+              <span>Edit</span>
+            </button>
+            <button
+              class="detail-action-btn"
+              type="button"
+              [attr.aria-label]="'Delete ' + g.name"
+              (click)="commands.delete(g, deleteConfirmTpl)"
+            >
+              <nz-icon nzType="delete" />
+              <span>Delete</span>
+            </button>
+          </div>
+        </div>
+
+        <app-group-members
+          [members]="members()"
+          [loading]="membersLoading()"
+          [removePending]="commands.removePending()"
+          (add)="onAddMembers(g)"
+          (remove)="onRemove(g, $event)"
+        />
+      </div>
+    </div>
+  } @else if (loadFailed()) {
+    <div class="spinner-wrap">
+      <p>Failed to load group. Please try again.</p>
+    </div>
+  }
+}

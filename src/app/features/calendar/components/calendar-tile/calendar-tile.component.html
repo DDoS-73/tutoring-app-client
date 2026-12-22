@@ -1,11 +1,26 @@
 <span class="touch-target"></span>
-@for (event of tile().events; track $index) {
-  <div class="tile" [style]="getEventStyles(event)" (click)="updateEvent.emit(event); $event.stopPropagation()">
-    <p>
-      {{ event.ownerName }}
-    </p>
-    <p class="note">
-      {{ event.note }}
-    </p>
-  </div>
+@for (card of tile().cards; track $index) {
+  <button
+    type="button"
+    class="tile"
+    [class.shifted]="card.isShifted"
+    [class.behind]="card.isBehind"
+    [style.top.%]="card.top"
+    [style.height.%]="card.height"
+    [style.z-index]="card.zIndex"
+    [style.background-color]="card.event.color"
+    [style.--left]="card.left"
+    [style.--width]="card.width"
+    [attr.aria-label]="
+      card.event.ownerName + ', ' + (card.event.startTime | date: 'H:mm') + '–' + (card.event.endTime | date: 'H:mm')
+    "
+    (click)="cardSelected.emit(card); $event.stopPropagation()"
+  >
+    <span>
+      {{ card.event.ownerName }}
+    </span>
+    <span class="note">
+      {{ card.event.note }}
+    </span>
+  </button>
 }

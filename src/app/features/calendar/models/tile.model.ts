@@ -1,7 +1,7 @@
-import { CalendarEvent } from './calendar-event.model';
+import { EventCard } from './event-card.model';
 
 export interface Tile {
-    startTime: Date;
-    endTime: Date;
-    events: CalendarEvent[];
+  startTime: Date;
+  endTime: Date;
+  cards: EventCard[];
 }

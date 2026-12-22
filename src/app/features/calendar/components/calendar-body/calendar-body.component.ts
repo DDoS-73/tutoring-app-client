@@ -1,3 +1,4 @@
+import { BreakpointObserver } from '@angular/cdk/layout';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -9,15 +10,18 @@ import {
   TemplateRef,
   viewChild,
 } from '@angular/core';
+import { NzDrawerModule, NzDrawerService } from 'ng-zorro-antd/drawer';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzModalModule, NzModalRef, NzModalService } from 'ng-zorro-antd/modal';
 import { MODAL_CLASS } from '../../../../shared/models/modal.const';
 import { CalendarEvent } from '../../models/calendar-event.model';
+import { EventCard } from '../../models/event-card.model';
 import { Tile } from '../../models/tile.model';
 import { DateService } from '../../services/date.service';
 import { EventService } from '../../services/event.service';
 import { CalendarTileComponent } from '../calendar-tile/calendar-tile.component';
 import { CreateEventModalComponent } from '../create-event-modal/create-event-modal.component';
+import { OverlapSheetComponent } from '../overlap-sheet/overlap-sheet.component';
 import { UpdateEventModalComponent } from '../update-event-modal/update-event-modal.component';
 import { HighlightTodayDirective } from './../../directives/highlight-today.directive';
 import { CalendarConfig } from './../../models/calendar.config';
@@ -33,6 +37,7 @@ import { HourPipe } from './../../pipes/hour.pipe';
     HourPipe,
     CreateEventModalComponent,
     NzModalModule,
+    NzDrawerModule,
     UpdateEventModalComponent,
     CalendarTileComponent,
     NzIconModule,
@@ -40,6 +45,8 @@ import { HourPipe } from './../../pipes/hour.pipe';
   ],
 })
 export class CalendarBodyComponent {
+  private static readonly SHEET_MEDIA_QUERIES = ['(pointer: coarse)', '(max-width: 767.98px)'];
+
   private createEventModal = viewChild.required<TemplateRef<never>>('createEventModal');
   protected createEventModalRef?: NzModalRef;
 
@@ -50,9 +57,12 @@ export class CalendarBodyComponent {
   public events = input.required<CalendarEvent[]>();
 
   private readonly dialog = inject(NzModalService);
+  private readonly drawer = inject(NzDrawerService);
+  private readonly breakpointObserver = inject(BreakpointObserver);
   private readonly eventService = inject(EventService);
   protected readonly dateService = inject(DateService);
 
+  private readonly cards = computed(() => EventCard.fromEvents(this.events() ?? []));
   protected tiles: Signal<Tile[]> = this._getTiles();
   protected isDataLoading = this._getIsDataLoading();
   protected readonly CalendarConfig = CalendarConfig;
@@ -75,6 +85,14 @@ export class CalendarBodyComponent {
     });
   }
 
+  protected openCard(card: EventCard) {
+    if (card.isOverlapping && this.breakpointObserver.isMatched(CalendarBodyComponent.SHEET_MEDIA_QUERIES)) {
+      this._openOverlapSheet(card.group);
+    } else {
+      this.openUpdateDialog(card.event);
+    }
+  }
+
   protected openUpdateDialog(calendarEvent: CalendarEvent) {
     this.updateEventModalRef = this.dialog.create({
       nzTitle: undefined,
@@ -90,6 +108,21 @@ export class CalendarBodyComponent {
     });
   }
 
+  private _openOverlapSheet(events: CalendarEvent[]) {
+    this.drawer
+      .create<OverlapSheetComponent, { events: CalendarEvent[] }, CalendarEvent>({
+        nzContent: OverlapSheetComponent,
+        nzData: { events },
+        nzPlacement: 'bottom',
+        nzHeight: 'auto',
+        nzClosable: false,
+        nzWrapClassName: 'bottom-sheet',
+      })
+      .afterClose.subscribe((event) => {
+        if (event) this.openUpdateDialog(event);
+      });
+  }
+
   private _getIsDataLoading(): Signal<boolean> {
     return computed(
       () =>
@@ -101,7 +134,7 @@ export class CalendarBodyComponent {
 
   private _getTiles(): Signal<Tile[]> {
     return computed(() => {
-      const events: CalendarEvent[] = this.events() ?? [];
+      const cards: EventCard[] = this.cards();
 
       const weekDays: Date[] = this.dateService.currentWeekDays();
       const totalTiles: number = weekDays.length * CalendarConfig.hoursAmount;
@@ -118,15 +151,12 @@ export class CalendarBodyComponent {
         const endTime = new Date(startTime);
         endTime.setHours(startTime.getHours() + 1, 0, 0, 0);
 
-        const tileEvents = events.filter((event) => {
-          const eventStart = event.startTime;
-          return eventStart >= startTime && eventStart < endTime;
-        });
+        const tileCards = cards.filter(({ event }) => event.startTime >= startTime && event.startTime < endTime);
 
         return {
           startTime,
           endTime,
-          events: tileEvents,
+          cards: tileCards,
         };
       });
     });

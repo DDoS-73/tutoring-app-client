@@ -1,0 +1,24 @@
+<div class="sheet-header">
+  <div class="heading">
+    <span class="title">{{ title }}</span>
+    <span class="count">{{ data.events.length | i18nPlural: countLabels }}</span>
+  </div>
+  <button type="button" class="close" aria-label="Закрити" (click)="drawerRef.close()">
+    <nz-icon nzType="close" />
+  </button>
+</div>
+
+@for (event of data.events; track $index) {
+  <button type="button" class="lesson" [style.background-color]="event.color" (click)="drawerRef.close(event)">
+    <span class="details">
+      <span class="name">{{ event.ownerName }}</span>
+      <span class="meta">
+        {{ event.startTime | date: 'H:mm' }}–{{ event.endTime | date: 'H:mm' }}
+        @if (event.note) {
+          · {{ event.note }}
+        }
+      </span>
+    </span>
+    <nz-icon nzType="right" />
+  </button>
+}

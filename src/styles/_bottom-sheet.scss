@@ -1,0 +1,17 @@
+@use "variables" as *;
+
+.bottom-sheet {
+  .ant-drawer-content {
+    max-height: 80dvh;
+    overflow-y: auto;
+    border-top: 1px solid $color-border-input;
+    border-radius: 18px 18px 0 0;
+    background-color: $color-bg-overlay;
+    color: $color-text-main-light;
+    font-family: "Montserrat", sans-serif;
+  }
+
+  .ant-drawer-body {
+    padding: 16px 16px max(28px, env(safe-area-inset-bottom));
+  }
+}

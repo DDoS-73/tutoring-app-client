@@ -25,7 +25,7 @@
         appHighlightToday
         [dayIndex]="i % 7"
         [tile]="tile"
-        (updateEvent)="openUpdateDialog($event)"
+        (cardSelected)="openCard($event)"
         (click)="openCreateDialog(tile)"
       />
     }

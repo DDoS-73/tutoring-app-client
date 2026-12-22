@@ -1,5 +1,11 @@
 @use "../../../../../styles/variables" as *;
 
+@mixin lifted($z-index) {
+  // Beats the inline z-index binding.
+  z-index: $z-index !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
 :host {
   background-color: $color-bg-main;
   min-height: 60px;
@@ -16,45 +22,55 @@
 
 .tile {
   position: absolute;
-  top: 0;
-  left: 0;
-  padding: 4px 6px;
-  height: 100%;
-  width: 100%;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  left: calc(1px + (100% - 2px) * var(--left) / 100);
+  width: calc((100% - 2px) * var(--width) / 100);
+  margin: 0;
+  padding: 5px;
+  transition: box-shadow 0.2s ease;
   cursor: pointer;
-  z-index: 1;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  border-radius: 6px;
-  border-left: 3px solid rgba(0, 0, 0, 0.2);
+  border: none;
+  border-radius: 4px;
   color: #15100e;
   font-family: inherit;
+  text-align: left;
   box-sizing: border-box;
 
-  p {
+  span {
     font-size: 11px;
     font-weight: 700;
     line-height: 1.2;
-    margin: 0 !important;
     white-space: normal;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  &:hover {
-    transform: scale(1.04);
-    z-index: 999 !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  &.shifted {
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.4);
+  }
+
+  &.behind span:first-child {
+    white-space: nowrap;
+  }
+
+  &:focus-visible {
+    @include lifted(20);
+  }
+
+  @media (hover: hover) {
+    // Above a focused card, which stays lifted after its window is closed with Esc.
+    &:hover {
+      @include lifted(21);
+    }
   }
 
   @media screen and (max-width: 450px) {
-    p {
+    padding: 4px 2px 4px 3px;
+
+    span {
       font-size: 8px;
     }
   }

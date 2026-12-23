@@ -1,0 +1,9 @@
+@for (value of track().rows; track $index) {
+  <span
+    aria-hidden="true"
+    [class.center]="$index === centerRow()"
+    [class.near]="$index === centerRow() - 1 || $index === centerRow() + 1"
+    [class.unavailable]="value > max()"
+    >{{ value | number: '2.0-0' }}</span
+  >
+}

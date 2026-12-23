@@ -1,0 +1,9 @@
+<div class="wheels" (keydown.enter)="$event.preventDefault(); confirm()">
+  <app-wheel-column label="Година" [values]="hourValues()" [(value)]="hours" />
+  <app-wheel-column label="Хвилини" loop [values]="minuteValues" [max]="maxMinute()" [(value)]="minutes" />
+</div>
+
+<div class="actions">
+  <button type="button" (click)="cancelled.emit()">Скасувати</button>
+  <button type="button" class="confirm" (click)="confirm()">Готово</button>
+</div>

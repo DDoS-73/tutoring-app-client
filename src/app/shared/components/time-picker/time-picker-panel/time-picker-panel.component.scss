@@ -1,0 +1,58 @@
+@use "../../../../../styles/tokens" as *;
+
+:host {
+  display: block;
+  width: 260px;
+  padding: 14px 14px 10px;
+  border-radius: 16px;
+  border: 1px solid $color-border-overlay;
+  background: $color-bg-overlay;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
+  font-family: -apple-system, system-ui, sans-serif;
+}
+
+.wheels {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 80px 0;
+    border-radius: 9px;
+    background: $color-bg-overlay-avatar;
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+button {
+  height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: $color-accent;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-text-main-light;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+  }
+}
+
+.confirm {
+  font-weight: 600;
+}

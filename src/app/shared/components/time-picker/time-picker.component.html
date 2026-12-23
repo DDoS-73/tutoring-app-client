@@ -1,11 +1,36 @@
-<div class="input-wrap">
-  <input
-    [ngxTimepicker]="picker"
-    [format]="24"
-    [min]="`${CalendarConfig.startHour}:00`"
-    [max]="`${CalendarConfig.endHour}:00`"
-    [value]="value"
-    [disabled]="disabled"
+<button
+  cdkOverlayOrigin
+  #origin="cdkOverlayOrigin"
+  type="button"
+  class="input-wrap"
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="isOpen()"
+  [attr.aria-label]="label() + ' ' + displayTime()"
+  [disabled]="disabled()"
+  (click)="isOpen.set(true)"
+>
+  {{ displayTime() }}
+</button>
+
+<ng-template
+  cdkConnectedOverlay
+  cdkConnectedOverlayHasBackdrop
+  cdkConnectedOverlayPush
+  cdkConnectedOverlayBackdropClass="time-picker-backdrop"
+  [cdkConnectedOverlayOrigin]="origin"
+  [cdkConnectedOverlayOpen]="isOpen()"
+  [cdkConnectedOverlayPositions]="positions"
+  [cdkConnectedOverlayViewportMargin]="8"
+  (backdropClick)="close()"
+  (detach)="close()"
+>
+  <app-time-picker-panel
+    cdkTrapFocusAutoCapture
+    [label]="label()"
+    [time]="initialTime()"
+    [min]="min"
+    [max]="max"
+    (confirmed)="select($event)"
+    (cancelled)="close()"
   />
-</div>
-<ngx-material-timepicker #picker (timeChanged)="onTimeChange($event)" (timeSet)="onTimeSet($event)" />
+</ng-template>

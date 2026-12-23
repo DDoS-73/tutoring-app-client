@@ -1,0 +1,58 @@
+@use "../../../../../styles/tokens" as *;
+
+:host {
+  position: relative;
+  display: block;
+  width: 92px;
+  height: 200px;
+  padding: 80px 0;
+  border-radius: 9px;
+  overflow-y: scroll;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+  }
+}
+
+:host(.dragging) {
+  scroll-snap-type: none;
+  cursor: grabbing;
+}
+
+span {
+  display: block;
+  height: 40px;
+  line-height: 40px;
+  scroll-snap-align: center;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: rgba($color-accent, 0.7);
+}
+
+.near {
+  font-size: 20px;
+  color: rgba($color-accent, 0.85);
+}
+
+.center {
+  font-size: 24px;
+  font-weight: 600;
+  color: $color-text-main-light;
+}
+
+.unavailable {
+  opacity: 0.35;
+}

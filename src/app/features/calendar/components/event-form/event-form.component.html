@@ -70,12 +70,12 @@
     <div class="time-wrapper">
       <div class="form-field" style="flex: 1">
         <label class="field-label">Час початку <span class="required">*</span></label>
-        <app-time-picker formControlName="startTime" />
+        <app-time-picker label="Час початку" formControlName="startTime" />
       </div>
 
       <div class="form-field" style="flex: 1">
         <label class="field-label">Час закінчення <span class="required">*</span></label>
-        <app-time-picker formControlName="endTime" />
+        <app-time-picker label="Час закінчення" formControlName="endTime" />
         @if (saveAttempted() && eventForm.errors?.['invalidTimeRange']) {
           <div class="error-msg">Час закінчення повинен бути пізніше часу початку</div>
         }

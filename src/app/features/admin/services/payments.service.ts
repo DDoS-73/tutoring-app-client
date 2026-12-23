@@ -1,6 +1,6 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable, Signal } from '@angular/core';
-import { injectMutation, injectQuery, QueryClient } from '@tanstack/angular-query-experimental';
+import { injectMutation, injectQuery, QueryClient } from '@tanstack/angular-query';
 import { lastValueFrom, map } from 'rxjs';
 import { ApiUrl } from '../../../core/api/api-url';
 import { ApiEndpoints } from '../../../core/api/endpoints';

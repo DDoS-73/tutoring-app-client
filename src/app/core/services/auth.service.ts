@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { BehaviorSubject, catchError, filter, map, Observable, of, switchMap, take, tap, throwError } from 'rxjs';
 import { TokensResponse } from '../../features/auth/models';
 import { MainPages } from '../../shared/models/pages';
-import { QueryClient } from '@tanstack/angular-query-experimental';
+import { QueryClient } from '@tanstack/angular-query';
 import { ApiUrl } from '../api/api-url';
 import { ApiEndpoints } from '../api/endpoints';
 import { TokenStorage } from './token-storage.service';

@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, inject, Signal } from '@angular/cor
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NzDatePickerComponent, NzDatePickerModule } from 'ng-zorro-antd/date-picker';
-import { NzDropDownModule } from 'ng-zorro-antd/dropdown';
+import { NzDropdownModule } from 'ng-zorro-antd/dropdown';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
 import { AuthService } from '../../../../core/services/auth.service';
@@ -15,7 +15,7 @@ import { DateService } from '../../services/date.service';
   templateUrl: './calendar-header.component.html',
   styleUrl: './calendar-header.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NzDatePickerModule, NzIconModule, NzDropDownModule, NzMenuModule, FormsModule, DatePipe],
+  imports: [NzDatePickerModule, NzIconModule, NzDropdownModule, NzMenuModule, FormsModule, DatePipe],
 })
 export class CalendarHeaderComponent {
   private readonly dateService = inject(DateService);

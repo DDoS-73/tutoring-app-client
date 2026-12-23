@@ -95,3 +95,12 @@
     background-color: $color-bg-input !important;
   }
 }
+
+// ng-zorro 22.2 ships these two CDK colors as opaque black, which hides the page behind a dropdown.
+.cdk-overlay-backdrop {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cdk-overlay-dark-backdrop {
+  background: rgba(0, 0, 0, 0.32);
+}

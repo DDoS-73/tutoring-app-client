@@ -1,5 +1,5 @@
 import { computed, inject, Injectable, Signal } from '@angular/core';
-import { injectMutation, injectQuery, QueryClient } from '@tanstack/angular-query-experimental';
+import { injectMutation, injectQuery, QueryClient } from '@tanstack/angular-query';
 import { Group } from '../../shared/models/group.model';
 import { GroupApi, GroupDto } from '../api/group.api';
 import { QueryKeys } from '../api/query-keys';

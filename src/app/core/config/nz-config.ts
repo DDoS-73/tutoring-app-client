@@ -25,8 +25,9 @@ import {
   TeamOutline,
   UserOutline,
 } from '@ant-design/icons-angular/icons';
+import { uk } from 'date-fns/locale/uk';
 import { NzConfig, provideNzConfig } from 'ng-zorro-antd/core/config';
-import { NZ_DATE_CONFIG } from 'ng-zorro-antd/i18n';
+import { provideNzDateFnsAdapter } from 'ng-zorro-antd/core/time';
 import { NZ_ICONS } from 'ng-zorro-antd/icon';
 import { NzModalModule } from 'ng-zorro-antd/modal';
 
@@ -47,12 +48,10 @@ const nzConfig: NzConfig = {
 export default [
   provideNzConfig(nzConfig),
   importProvidersFrom(NzModalModule),
-  {
-    provide: NZ_DATE_CONFIG,
-    useValue: {
-      firstDayOfWeek: 1, // Monday
-    },
-  },
+  provideNzDateFnsAdapter({
+    locale: uk,
+    firstDayOfWeek: 1, // Monday
+  }),
   {
     provide: NZ_ICONS,
     useValue: [

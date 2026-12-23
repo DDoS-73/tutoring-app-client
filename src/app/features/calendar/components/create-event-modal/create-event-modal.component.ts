@@ -1,5 +1,5 @@
 import { CdkScrollable } from '@angular/cdk/scrolling';
-import { Component, inject, input, output, viewChild } from '@angular/core';
+import { Component, inject, input, output, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { CalendarEvent, Recurrence } from '../../models/calendar-event.model';
@@ -10,6 +10,7 @@ import { EventFormComponent } from '../event-form/event-form.component';
   selector: 'app-create-event-modal',
   templateUrl: './create-event-modal.component.html',
   styleUrl: './create-event-modal.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CdkScrollable, EventFormComponent, NzButtonModule, NzIconModule],
 })
 export class CreateEventModalComponent {

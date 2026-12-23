@@ -1,5 +1,5 @@
 import { inject, Injectable, Signal } from '@angular/core';
-import { injectMutation, injectQuery, QueryClient, skipToken } from '@tanstack/angular-query-experimental';
+import { injectMutation, injectQuery, QueryClient, skipToken } from '@tanstack/angular-query';
 import {
   CreateCustomFieldDto,
   CustomFieldApi,

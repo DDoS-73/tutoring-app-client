@@ -1,5 +1,5 @@
 import { CdkScrollable } from '@angular/cdk/scrolling';
-import { Component, inject, input, output, viewChild } from '@angular/core';
+import { Component, inject, input, output, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzModalService } from 'ng-zorro-antd/modal';
@@ -17,6 +17,7 @@ import { EventFormComponent } from '../event-form/event-form.component';
   selector: 'app-update-event-modal',
   templateUrl: './update-event-modal.component.html',
   styleUrl: './update-event-modal.component.scss',
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [CdkScrollable, EventFormComponent, NzButtonModule, NzIconModule],
 })
 export class UpdateEventModalComponent {

@@ -32,6 +32,7 @@
   .ant-select {
     color: $color-text-main-light !important;
     width: 100% !important;
+    height: auto !important;
 
     &.error {
       .ant-select-selector {

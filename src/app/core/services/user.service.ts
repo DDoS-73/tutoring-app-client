@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
 import { catchError, Observable, of, tap } from 'rxjs';
-import { User } from 'src/app/shared/models/user.model';
+import { User } from '../../shared/models/user.model';
 import { ApiUrl } from '../api/api-url';
 import { ApiEndpoints } from '../api/endpoints';
 import { TokenStorage } from './token-storage.service';

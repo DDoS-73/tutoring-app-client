@@ -14,7 +14,9 @@
         }
         @case (BasicFieldKey.ParentContact) {
           <span class="row-values">
-            <ng-container *ngTemplateOutlet="valueTpl; context: { $implicit: p.parentContact?.name }" />
+            <ng-container
+              *ngTemplateOutlet="valueTpl; context: { $implicit: $safeNavigationMigration(p.parentContact?.name) }"
+            />
             @if (p.parentContact?.phone; as phone) {
               <ng-container *ngTemplateOutlet="phoneTpl; context: { $implicit: phone, styleClass: 'row-secondary' }" />
             }

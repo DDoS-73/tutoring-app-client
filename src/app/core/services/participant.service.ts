@@ -1,5 +1,5 @@
 import { computed, inject, Injectable, Signal } from '@angular/core';
-import { injectMutation, injectQuery, QueryClient } from '@tanstack/angular-query-experimental';
+import { injectMutation, injectQuery, QueryClient } from '@tanstack/angular-query';
 import { ParticipantApi, ParticipantDto } from '../api/participant.api';
 import { QueryKeys } from '../api/query-keys';
 import { QueryOptions } from '../api/query-options';

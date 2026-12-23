@@ -2,9 +2,13 @@
 const prettierPlugin = require('eslint-plugin-prettier');
 const typescriptParser = require('@typescript-eslint/parser');
 const tsPlugin = require('@typescript-eslint/eslint-plugin');
+const angular = require('angular-eslint');
 const angularPlugin = require('@angular-eslint/eslint-plugin');
 const angularTemplateParser = require('@angular-eslint/template-parser');
 const eslintPluginPrettierRecommended = require('eslint-plugin-prettier/recommended');
+
+const angularRecommendedRules = Object.assign({}, ...angular.configs.tsRecommended.map((config) => config.rules));
+
 module.exports = [
   {
     ignores: ['.cache/', '.git/', '.github/', 'node_modules/'],
@@ -24,7 +28,7 @@ module.exports = [
     },
     rules: {
       ...tsPlugin.configs.recommended.rules,
-      ...angularPlugin.configs.recommended.rules,
+      ...angularRecommendedRules,
       ...prettierPlugin.configs?.rules,
       '@angular-eslint/directive-selector': [
         'warn',

@@ -12,7 +12,12 @@
     @for (m of members(); track m.id) {
       <div class="detail-row">
         <div class="member">
-          <span class="member-av" [style.background-color]="m.avatarColor">{{ m.initials }}</span>
+          <span class="member-av" [style.background-color]="m.avatarColor">
+            {{ m.initials }}
+            @if (m.hasBirthdayToday) {
+              <app-party-hat />
+            }
+          </span>
           <span class="member-name">{{ m.name }}</span>
         </div>
         <button

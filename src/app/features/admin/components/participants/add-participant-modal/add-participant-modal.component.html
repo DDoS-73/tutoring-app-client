@@ -2,7 +2,12 @@
   <!-- Header -->
   <header class="modal-header">
     <div class="avatar-wrap">
-      <span class="avatar">{{ initials }}</span>
+      <span class="avatar">
+        {{ initials }}
+        @if (editData?.hasBirthdayToday) {
+          <app-party-hat />
+        }
+      </span>
     </div>
     <div class="header-info">
       <h2 class="header-title">{{ isEdit ? 'Edit Participant' : 'Add Participant' }}</h2>

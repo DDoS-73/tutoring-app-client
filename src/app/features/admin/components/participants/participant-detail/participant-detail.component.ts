@@ -6,6 +6,7 @@ import { NzModalModule } from 'ng-zorro-antd/modal';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { NzTabsModule } from 'ng-zorro-antd/tabs';
 import { ConfirmBodyComponent } from '../../../../../shared/components/confirm-body/confirm-body.component';
+import { PartyHatComponent } from '../../../../../shared/components/party-hat/party-hat.component';
 import { ParticipantRow } from '../../../../../shared/models/participant-row.model';
 import { AppModalService } from '../../../../../shared/services/app-modal.service';
 import { AdminPaths } from '../../../admin.paths';
@@ -28,6 +29,7 @@ import { ParticipantDetailService } from './participant-detail.service';
     RouterLinkActive,
     RouterOutlet,
     ConfirmBodyComponent,
+    PartyHatComponent,
   ],
   // Provided here (the :id route) so the routed General/Payments tabs can inject the same
   // instance and read the participant it already resolved, instead of re-deriving it.

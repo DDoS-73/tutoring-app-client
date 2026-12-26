@@ -2,7 +2,7 @@
   <ng-container [ngTemplateOutlet]="loader"></ng-container>
   @for (date of week(); track date.toISOString(); let i = $index) {
     <div class="week_day" appHighlightToday [dayIndex]="i">
-      <p>{{ date.getDate() }}</p>
+      <p><app-day-number [date]="date" /></p>
       <p>{{ CalendarConfig.daysOfTheWeek[i] }}</p>
     </div>
   }

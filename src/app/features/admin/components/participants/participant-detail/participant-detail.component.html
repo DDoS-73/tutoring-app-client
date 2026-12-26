@@ -19,6 +19,9 @@
           <div class="detail-header-left">
             <span class="avatar-large" [style.background-color]="p.avatarColor">
               {{ p.initials }}
+              @if (p.hasBirthdayToday) {
+                <app-party-hat />
+              }
             </span>
             <div class="detail-header-meta">
               <h2 class="detail-name">{{ p.name }}</h2>

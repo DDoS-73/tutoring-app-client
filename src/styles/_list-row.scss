@@ -5,7 +5,7 @@
   :host {
     position: relative;
     display: grid;
-    grid-template-columns: 40px 1fr auto;
+    grid-template-columns: $list-avatar 1fr auto;
     align-items: center;
     gap: 12px;
     height: 62px;
@@ -29,7 +29,7 @@
     }
 
     &.is-selecting {
-      grid-template-columns: 24px 40px 1fr;
+      grid-template-columns: 24px $list-avatar 1fr;
     }
   }
 
@@ -46,7 +46,7 @@
   }
 
   .av {
-    @include mixins.avatar(40px, 12.5px);
+    @include mixins.avatar($list-avatar, 12.5px);
 
     &--group {
       border-radius: 10px;

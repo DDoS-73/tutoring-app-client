@@ -9,6 +9,9 @@
 
 <span class="av" [style.background-color]="participant().avatarColor">
   {{ participant().initials }}
+  @if (participant().hasBirthdayToday) {
+    <app-party-hat />
+  }
 </span>
 
 <span class="pname">{{ participant().name }}</span>

@@ -27,7 +27,8 @@
 }
 
 .member-av {
-  @include mixins.avatar(32px, 11px);
+  @include mixins.avatar(32px, 12.5px);
+  @include mixins.avatar-hat;
 }
 
 .member-name {

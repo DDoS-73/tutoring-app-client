@@ -4,6 +4,12 @@
 
 @include md.list-row;
 
+.av {
+  // The hat's positioning lifts the circle above the row's stretched link, which has to get the click.
+  pointer-events: none;
+  @include mixins.avatar-hat;
+}
+
 .row-actions {
   position: relative;
   z-index: 1;

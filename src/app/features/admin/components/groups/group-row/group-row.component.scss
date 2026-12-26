@@ -1,11 +1,12 @@
+@use "../../../../../../styles/tokens" as *;
 @use "../../../../../../styles/master-detail" as md;
 
 @include md.list-row;
 
 :host {
-  grid-template-columns: 40px 1fr;
+  grid-template-columns: $list-avatar 1fr;
 
   &.is-selecting {
-    grid-template-columns: 24px 40px 1fr;
+    grid-template-columns: 24px $list-avatar 1fr;
   }
 }

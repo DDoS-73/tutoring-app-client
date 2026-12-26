@@ -1,3 +1,9 @@
+@use "../../../../../../styles/mixins" as mixins;
+
 :host {
   display: block;
+}
+
+.avatar {
+  @include mixins.avatar-hat;
 }

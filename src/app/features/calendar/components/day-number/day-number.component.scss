@@ -1,0 +1,41 @@
+@use "../../../../../styles/variables" as *;
+
+:host {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cell-zone {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+
+  &.open {
+    background: rgba($color-primary, 0.14);
+  }
+}
+
+.number {
+  position: relative;
+  display: inline-block;
+  pointer-events: none;
+}
+
+.hat-zone {
+  position: absolute;
+  // 12.2px instead of the design's 11.7px, because ng-zorro's tabular digits are wider.
+  left: calc(100% - 12.2px);
+  top: -10px;
+  width: 28px;
+  height: 28px;
+  padding: 3.2px 0 0 1.5px;
+  cursor: pointer;
+  pointer-events: auto;
+
+  &.on-four {
+    transform: translate(-2.5px, -0.8px);
+  }
+
+  &.lit {
+    --party-hat-cone: #{$color-primary-hover};
+  }
+}

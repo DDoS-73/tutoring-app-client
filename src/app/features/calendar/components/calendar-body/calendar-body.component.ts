@@ -17,10 +17,12 @@ import { MODAL_CLASS } from '../../../../shared/models/modal.const';
 import { CalendarEvent } from '../../models/calendar-event.model';
 import { EventCard } from '../../models/event-card.model';
 import { Tile } from '../../models/tile.model';
+import { BirthdayPopupService } from '../../services/birthday-popup.service';
 import { DateService } from '../../services/date.service';
 import { EventService } from '../../services/event.service';
 import { CalendarTileComponent } from '../calendar-tile/calendar-tile.component';
 import { CreateEventModalComponent } from '../create-event-modal/create-event-modal.component';
+import { DayNumberComponent } from '../day-number/day-number.component';
 import { OverlapSheetComponent } from '../overlap-sheet/overlap-sheet.component';
 import { UpdateEventModalComponent } from '../update-event-modal/update-event-modal.component';
 import { HighlightTodayDirective } from './../../directives/highlight-today.directive';
@@ -40,9 +42,11 @@ import { HourPipe } from './../../pipes/hour.pipe';
     NzDrawerModule,
     UpdateEventModalComponent,
     CalendarTileComponent,
+    DayNumberComponent,
     NzIconModule,
     NgTemplateOutlet,
   ],
+  providers: [BirthdayPopupService],
 })
 export class CalendarBodyComponent {
   private static readonly SHEET_MEDIA_QUERIES = ['(pointer: coarse)', '(max-width: 767.98px)'];

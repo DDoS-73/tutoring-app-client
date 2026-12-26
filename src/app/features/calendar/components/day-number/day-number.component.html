@@ -1,0 +1,37 @@
+@if (people().length) {
+  <!-- Stays before .number, or it covers the hat's mouse area. -->
+  <span
+    class="cell-zone"
+    cdkOverlayOrigin
+    #cell="cdkOverlayOrigin"
+    [class.open]="isOpen() && !popup.openedByMouse()"
+    (click)="onCellClick()"
+  ></span>
+  <ng-template
+    cdkConnectedOverlay
+    cdkConnectedOverlayPush
+    [cdkConnectedOverlayOrigin]="cell"
+    [cdkConnectedOverlayOpen]="isOpen()"
+    [cdkConnectedOverlayPositions]="positions"
+    [cdkConnectedOverlayViewportMargin]="8"
+    [cdkConnectedOverlayDisableClose]="true"
+    (overlayOutsideClick)="onOutsideClick($event)"
+  >
+    <app-birthday-popup [people]="people()" />
+  </ng-template>
+}
+<span class="number">
+  {{ date().getDate() }}
+  @if (people().length) {
+    <span
+      class="hat-zone"
+      [class.on-four]="date().getDate() % 10 === 4"
+      [class.lit]="hovered() || (isOpen() && popup.openedByMouse())"
+      (pointerenter)="onHatEnter($event)"
+      (pointerleave)="onHatLeave($event)"
+      (click)="onHatClick()"
+    >
+      <app-party-hat />
+    </span>
+  }
+</span>

@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { NzDropdownModule } from 'ng-zorro-antd/dropdown';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
+import { PartyHatComponent } from '../../../../../shared/components/party-hat/party-hat.component';
 import { ParticipantRow } from '../../../../../shared/models/participant-row.model';
 import { SelectableRowDirective } from '../../../directives/selectable-row.directive';
 
@@ -11,7 +12,7 @@ import { SelectableRowDirective } from '../../../directives/selectable-row.direc
   templateUrl: './participant-row.component.html',
   styleUrl: './participant-row.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NzDropdownModule, NzIconModule, NzMenuModule, RouterLink],
+  imports: [NzDropdownModule, NzIconModule, NzMenuModule, RouterLink, PartyHatComponent],
   host: {
     '[class.row-item--archived]': 'archived()',
   },

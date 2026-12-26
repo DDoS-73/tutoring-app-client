@@ -7,6 +7,7 @@ import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { NzNotificationService } from 'ng-zorro-antd/notification';
 import { GroupService } from '../../../../../core/services/group.service';
 import { ParticipantService } from '../../../../../core/services/participant.service';
+import { PartyHatComponent } from '../../../../../shared/components/party-hat/party-hat.component';
 import { Group } from '../../../../../shared/models/group.model';
 import { ParticipantRow } from '../../../../../shared/models/participant-row.model';
 import { ModalUtils } from '../../../../../shared/utils';
@@ -17,7 +18,7 @@ import { ListSelectionService } from '../../../services/list-selection.service';
   templateUrl: './add-members-modal.component.html',
   styleUrl: './add-members-modal.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, NzIconModule, NzSpinModule],
+  imports: [FormsModule, NzIconModule, NzSpinModule, PartyHatComponent],
   providers: [ListSelectionService],
 })
 export class AddMembersModalComponent {

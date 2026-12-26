@@ -1,8 +1,13 @@
 @use "../../../../../../styles/tokens" as *;
+@use "../../../../../../styles/mixins" as mixins;
 @use "../../../../../../styles/tabs" as tabs;
 @use "../../../../../../styles/master-detail" as md;
 
 @include md.detail-header;
+
+.avatar-large {
+  @include mixins.avatar-hat;
+}
 
 .meta-row {
   display: flex;

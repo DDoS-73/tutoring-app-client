@@ -48,7 +48,12 @@
             />
             <span class="checkmark"></span>
           </span>
-          <span class="pick-av" [style.background-color]="row.avatarColor">{{ row.initials }}</span>
+          <span class="pick-av" [style.background-color]="row.avatarColor">
+            {{ row.initials }}
+            @if (row.hasBirthdayToday) {
+              <app-party-hat />
+            }
+          </span>
           <span class="pick-name">{{ row.name }}</span>
         </label>
       }

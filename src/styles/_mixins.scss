@@ -1,3 +1,4 @@
+@use "sass:math";
 @use "tokens" as *;
 
 @mixin touch-device {
@@ -223,6 +224,8 @@
 }
 
 @mixin avatar($size, $font-size) {
+  --avatar-size: #{$size};
+
   width: $size;
   height: $size;
   border-radius: 50%;
@@ -234,6 +237,29 @@
   color: $color-accent-dark;
   flex-shrink: 0;
   box-sizing: border-box;
+}
+
+// The hat's box is the circle's own box, and a transform then moves the drawing into place.
+// With an offset box the browser rounds the two separately, so on a 125% screen the hat lands
+// a pixel closer to the circle in some rows than in others.
+// The middle of the brim sits 0.385 of the circle away from its center, along the hat's tilt.
+// 0.8125 is the brim's height in the drawing, which is also the point the hat turns around.
+@mixin avatar-hat {
+  $hat: 0.6875;
+  $x: 0.5 + 0.385 * math.sin($party-hat-tilt) - $hat * 0.5;
+  $y: 0.5 - 0.385 * math.cos($party-hat-tilt) - $hat * 0.8125;
+
+  position: relative;
+
+  app-party-hat {
+    position: absolute;
+    left: calc(50% - var(--avatar-size) / 2);
+    top: calc(50% - var(--avatar-size) / 2);
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    transform: translate(math.percentage($x), math.percentage($y)) scale($hat);
+    transform-origin: 0 0;
+  }
 }
 
 @mixin truncated-name($font-size) {

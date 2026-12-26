@@ -5,6 +5,7 @@ import { NZ_MODAL_DATA, NzModalRef } from 'ng-zorro-antd/modal';
 import { NzNotificationService } from 'ng-zorro-antd/notification';
 import { ParticipantDto } from '../../../../../core/api/participant.api';
 import { ParticipantService } from '../../../../../core/services/participant.service';
+import { PartyHatComponent } from '../../../../../shared/components/party-hat/party-hat.component';
 import { ParticipantRow } from '../../../../../shared/models/participant-row.model';
 import { FormUtils, ModalUtils, StringUtils } from '../../../../../shared/utils';
 import { CustomFieldOwner } from '../../../models/custom-field-modal.model';
@@ -19,7 +20,7 @@ import { ParticipantFormComponent } from './participant-form/participant-form.co
   templateUrl: './add-participant-modal.component.html',
   styleUrl: './add-participant-modal.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NzIconModule, NzButtonModule, ParticipantFormComponent, CustomFieldsFormComponent],
+  imports: [NzIconModule, NzButtonModule, ParticipantFormComponent, CustomFieldsFormComponent, PartyHatComponent],
 })
 export class AddParticipantModalComponent {
   private static readonly PARTIAL_SAVE_MESSAGE =

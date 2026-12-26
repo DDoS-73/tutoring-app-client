@@ -1,0 +1,8 @@
+@use "mixins";
+
+// iPadOS sends no click for a tap on a plain area unless it looks clickable, and that tap has to close the popup.
+@include mixins.touch-device {
+  body:has(app-birthday-popup) {
+    cursor: pointer;
+  }
+}

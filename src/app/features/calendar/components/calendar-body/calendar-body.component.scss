@@ -15,10 +15,13 @@ $hour-list-width: 25px;
   position: sticky;
   top: 0;
   z-index: 999;
+  // The hat's mouse area passes the edge of a narrow cell and would widen the week that swiping measures.
+  overflow-x: clip;
   background-color: $color-border;
   border-bottom: 1px solid $color-border;
 
   .week_day {
+    position: relative;
     background-color: $color-bg-card;
     padding: 10px 0;
     display: flex;

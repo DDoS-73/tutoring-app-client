@@ -1,0 +1,12 @@
+@let several = people().length > 1;
+<div class="card">
+  <span class="title">{{ several ? 'Дні народження' : 'День народження' }}</span>
+  <div [class.list]="several">
+    @for (person of people(); track person.id) {
+      <div [class]="several ? 'row' : 'single'">
+        <span class="name">{{ person.name }}</span>
+        <span class="age">{{ person.age | i18nPlural: ageLabels }}</span>
+      </div>
+    }
+  </div>
+</div>
